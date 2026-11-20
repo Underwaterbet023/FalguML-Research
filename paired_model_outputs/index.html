@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Falgu Paired Feature Groups Model - Visualizations Gallery</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --surface: #1e293b;
+            --surface-hover: #334155;
+            --primary: #3b82f6;
+            --primary-hover: #2563eb;
+            --accent: #10b981;
+            --text: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: #334155;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+            padding: 2rem;
+        }
+        header {
+            max-width: 1400px;
+            margin: 0 auto 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 1.5rem;
+        }
+        h1 { font-size: 1.8rem; font-weight: 700; color: #fff; }
+        .subtitle { color: var(--text-muted); font-size: 0.95rem; margin-top: 0.3rem; }
+        .search-bar {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+        input[type="text"] {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: #fff;
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            outline: none;
+            width: 280px;
+        }
+        input[type="text"]:focus { border-color: var(--primary); }
+        .tabs {
+            max-width: 1400px;
+            margin: 0 auto 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        .tab-btn {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+        }
+        .tab-btn:hover, .tab-btn.active {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+        .gallery-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+            gap: 1.5rem;
+        }
+        .figure-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+        .figure-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--primary);
+        }
+        .card-header {
+            padding: 0.8rem 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+        }
+        .badge {
+            background: rgba(59, 130, 246, 0.15);
+            color: var(--primary);
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .plot-id {
+            font-family: monospace;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+        .card-title {
+            padding: 0.8rem 1rem;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #fff;
+            flex-grow: 1;
+        }
+        .card-media {
+            background: #000;
+            position: relative;
+            padding-top: 56.25%;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        .thumbnail {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: opacity 0.2s;
+        }
+        .thumbnail:hover { opacity: 0.9; }
+        .card-actions {
+            padding: 0.8rem 1rem;
+            display: flex;
+            gap: 0.6rem;
+            border-top: 1px solid var(--border);
+            background: rgba(15, 23, 42, 0.5);
+        }
+        .btn {
+            flex: 1;
+            text-align: center;
+            padding: 0.5rem 0;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+        .btn-png {
+            background: var(--surface-hover);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+        .btn-png:hover { background: #475569; }
+        .btn-interactive {
+            background: var(--primary);
+            color: #fff;
+        }
+        .btn-interactive:hover { background: var(--primary-hover); }
+        
+        /* Modal for side-by-side or large view */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 1000;
+            backdrop-filter: blur(4px);
+        }
+        .modal-content {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 90vw; height: 90vh;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .modal-header {
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+        }
+        .modal-body {
+            flex: 1;
+            display: flex;
+            gap: 1rem;
+            padding: 1rem;
+            overflow: hidden;
+        }
+        .modal-half {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: #000;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .half-title {
+            padding: 0.5rem 1rem;
+            background: var(--surface);
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            border-bottom: 1px solid var(--border);
+        }
+        iframe { width: 100%; height: 100%; border: none; }
+        .modal-img { width: 100%; height: 100%; object-fit: contain; }
+        .close-btn {
+            background: none; border: none; color: #fff; font-size: 1.5rem; cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div>
+            <h1>Falgu Paired Feature Groups Model</h1>
+            <div class="subtitle">Complete Visualizations Inventory &bull; Matplotlib PNG (300 DPI) &amp; Interactive Plotly HTML Pairs</div>
+        </div>
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Search figures..." onkeyup="filterCards()">
+        </div>
+    </header>
+
+    <div class="tabs">
+        <button class="tab-btn active" onclick="filterCat('all')">All Figures (11)</button><button class="tab-btn" onclick="filterCat('Baseline Models')">Baseline Models (6)</button><button class="tab-btn" onclick="filterCat('EDA')">EDA (3)</button><button class="tab-btn" onclick="filterCat('Feature Selection')">Feature Selection (2)</button>
+    </div>
+
+    <div class="gallery-grid" id="galleryGrid">
+        
+            <div class="figure-card" data-category="EDA">
+                <div class="card-header">
+                    <span class="badge">EDA</span>
+                    <span class="plot-id">01_soil_moisture_distribution</span>
+                </div>
+                <h3 class="card-title">Soil Moisture Distribution & Boxplot</h3>
+                <div class="card-media">
+                    <img src="01_soil_moisture_distribution.png" alt="Soil Moisture Distribution & Boxplot" loading="lazy" class="thumbnail" onclick="openModal('01_soil_moisture_distribution', 'Soil Moisture Distribution & Boxplot', '01_soil_moisture_distribution.png', '01_soil_moisture_distribution.html')">
+                </div>
+                <div class="card-actions">
+                    <a href="01_soil_moisture_distribution.png" target="_blank" class="btn btn-png">Download PNG</a>
+                    <a href="01_soil_moisture_distribution.html" target="_blank" class="btn btn-interactive">Open Interactive</a>
+                </div>
+            </div>
+            
+            <div class="figure-card" data-category="EDA">
+                <div class="card-header">
+                    <span class="badge">EDA</span>
+                    <span class="plot-id">02_feature_correlations</span>
+                </div>
+                <h3 class="card-title">Feature Correlations with Soil Moisture</h3>
+                <div class="card-media">
+                    <img src="02_feature_correlations.png" alt="Feature Correlations with Soil Moisture" loading="lazy" class="thumbnail" onclick="openModal('02_feature_correlations', 'Feature Correlations with Soil Moisture', '02_feature_correlations.png', '02_feature_correlations.html')">
+                </div>
+                <div class="card-actions">
+                    <a href="02_feature_correlations.png" target="_blank" class="btn btn-png">Download PNG</a>
+                    <a href="02_feature_correlations.html" target="_blank" class="btn btn-interactive">Open Interactive</a>
+                </div>
+            </div>
+            
+            <div class="figure-card" data-category="EDA">
+                <div class="card-header">
+                    <span class="badge">EDA</span>
+                    <span class="plot-id">03_feature_correlation_matrix</span>
+                </div>
+                <h3 class="card-title">Feature Correlation Matrix</h3>
+                <div class="card-media">
+                    <img src="03_feature_correlation_matrix.png" alt="Feature Correlation Matrix" loading="lazy" class="thumbnail" onclick="openModal('03_feature_correlation_matrix', 'Feature Correlation Matrix', '03_feature_correlation_matrix.png', '03_feature_correlation_matrix.html')">
+                </div>
+                <div class="card-actions">
+                    <a href="03_feature_correlation_matrix.png" target="_blank" class="btn btn-png">Download PNG</a>
+                    <a href="03_feature_correlation_matrix.html" target="_blank" class="btn btn-interactive">Open Interactive</a>
+                </div>
+            </div>
+            
+            <div class="figure-card" data-category="Feature Selection">
+                <div class="card-header">
+                    <span class="badge">Feature Selection</span>
+                    <span class="plot-id">04_final_feature_correlation_matrix</span>
+                </div>
+                <h3 class="card-title">Final Feature Set Correlation Matrix</h3>
+                <div class="card-media">
+                    <img src="04_final_feature_correlation_matrix.png" alt="Final Feature Set Correlation Matrix" loading="lazy" class="thumbnail" onclick="openModal('04_final_feature_correlation_matrix', 'Final Feature Set Correlation Matrix', '04_final_feature_correlation_matrix.png', '04_final_feature_correlation_matrix.html')">
+                </div>
+                <div class="card-actions">
+                    <a href="04_final_feature_correlation_matrix.png" target="_blank" class="btn btn-png">Download PNG</a>
+                    <a href="04_final_feature_correlation_matrix.html" target="_blank" class="btn btn-interactive">Open Interactive</a>
+                </div>
+            </div>
+            
+            <div class="figure-card" data-category="Feature Selection">
+                <div class="card-header">
+                    <span class="badge">Feature Selection</span>
+                    <span class="plot-id">05_final_feature_correlations_target</span>
+                </div>
+                <h3 class="card-title">Final Feature Correlations with Target</h3>
+                <div class="card-media">
+                    <img src="05_final_feature_correlations_target.png" alt="Final Feature Correlations with Target" loading="lazy" class="thumbnail" onclick="openModal('05_final_feature_correlations_target', 'Final Feature Correlations with Target', '05_final_feature_correlations_target.png', '05_final_feature_correlations_target.html')">
+                </div>
+                <div class="card-actions">
+                    <a href="05_final_feature_correlations_target.png" target="_blank" class="btn btn-png">Download PNG</a>
+                    <a href="05_final_feature_correlations_target.html" target="_blank" class="btn btn-interactive">Open Interactive</a>
+                </div>
+            </div>
+            
+            <div class="figure-card" data-category="Baseline Models">
+                <div class="card-header">
+                    <span class="badge">Baseline Models</span>
+                    <span class="plot-id">06_baseline_metric_by_feature_group</span>
+                </div>
+                <h3 class="card-title">Performance Metrics by Feature Group</h3>
+                <div class="card-media">
+                    <img src="06_baseline_metric_by_feature_group.png" alt="Performance Metrics by Feature Group" loading="lazy" class="thumbnail" onclick="openModal('06_baseline_metric_by_feature_group', 'Performance Metrics by Feature Group', '06_baseline_metric_by_feature_group.png', '06_baseline_metric_by_feature_group.html')">
+                </div>
+                <div class="card-actions">
+                    <a href="06_baseline_metric_by_feature_group.png" target="_blank" class="btn btn-png">Download PNG</a>
+                    <a href="06_baseline_metric_by_feature_group.html" target="_blank" class="btn btn-interactive">Open Interactive</a>
+                </div>
+            </div>
+            
+            <div class="figure-card" data-category="Baseline Models">
+                <div class="card-header">
+                    <span class="badge">Baseline Models</span>
+                    <span class="plot-id">07_baseline_metric_vs_num_features</span>
+                </div>
+                <h3 class="card-title">Model Metrics vs Number of Features</h3>
+                <div class="card-media">
+                    <img src="07_baseline_metric_vs_num_features.png" alt="Model Metrics vs Number of Features" loading="lazy" class="thumbnail" onclick="openModal('07_baseline_metric_vs_num_features', 'Model Metrics vs Number of Features', '07_baseline_metric_vs_num_features.png', '07_baseline_metric_vs_num_features.html')">
+                </div>
+                <div class="card-actions">
+                    <a href="07_baseline_metric_vs_num_features.png" target="_blank" class="btn btn-png">Download PNG</a>
+                    <a href="07_baseline_metric_vs_num_features.html" target="_blank" class="btn btn-interactive">Open Interactive</a>
+                </div>
+            </div>
+            
+            <div class="figure-card" data-category="Baseline Models">
+                <div class="card-header">
+                    <span class="badge">Baseline Models</span>
+                    <span class="plot-id">08_baseline_r2_heatmap</span>
+                </div>
+                <h3 class="card-title">R² Heatmap: Feature Groups vs Models</h3>
+                <div class="card-media">
+                    <img src="08_baseline_r2_heatmap.png" alt="R² Heatmap: Feature Groups vs Models" loading="lazy" class="thumbnail" onclick="openModal('08_baseline_r2_heatmap', 'R² Heatmap: Feature Groups vs Models', '08_baseline_r2_heatmap.png', '08_baseline_r2_heatmap.html')">
+                </div>
+                <div class="card-actions">
+                    <a href="08_baseline_r2_heatmap.png" target="_blank" class="btn btn-png">Download PNG</a>
+                    <a href="08_baseline_r2_heatmap.html" target="_blank" class="btn btn-interactive">Open Interactive</a>
+                </div>
+            </div>
+            
+            <div class="figure-card" data-category="Baseline Models">
+                <div class="card-header">
+                    <span class="badge">Baseline Models</span>
+                    <span class="plot-id">09_baseline_rmse_heatmap</span>
+                </div>
+                <h3 class="card-title">RMSE Heatmap: Feature Groups vs Models</h3>
+                <div class="card-media">
+                    <img src="09_baseline_rmse_heatmap.png" alt="RMSE Heatmap: Feature Groups vs Models" loading="lazy" class="thumbnail" onclick="openModal('09_baseline_rmse_heatmap', 'RMSE Heatmap: Feature Groups vs Models', '09_baseline_rmse_heatmap.png', '09_baseline_rmse_heatmap.html')">
+                </div>
+                <div class="card-actions">
+                    <a href="09_baseline_rmse_heatmap.png" target="_blank" class="btn btn-png">Download PNG</a>
+                    <a href="09_baseline_rmse_heatmap.html" target="_blank" class="btn btn-interactive">Open Interactive</a>
+                </div>
+            </div>
+            
+            <div class="figure-card" data-category="Baseline Models">
+                <div class="card-header">
+                    <span class="badge">Baseline Models</span>
+                    <span class="plot-id">10_baseline_metric_distribution_boxplots</span>
+                </div>
+                <h3 class="card-title">Metric Distributions Across All Feature Groups</h3>
+                <div class="card-media">
+                    <img src="10_baseline_metric_distribution_boxplots.png" alt="Metric Distributions Across All Feature Groups" loading="lazy" class="thumbnail" onclick="openModal('10_baseline_metric_distribution_boxplots', 'Metric Distributions Across All Feature Groups', '10_baseline_metric_distribution_boxplots.png', '10_baseline_metric_distribution_boxplots.html')">
+                </div>
+                <div class="card-actions">
+                    <a href="10_baseline_metric_distribution_boxplots.png" target="_blank" class="btn btn-png">Download PNG</a>
+                    <a href="10_baseline_metric_distribution_boxplots.html" target="_blank" class="btn btn-interactive">Open Interactive</a>
+                </div>
+            </div>
+            
+            <div class="figure-card" data-category="Baseline Models">
+                <div class="card-header">
+                    <span class="badge">Baseline Models</span>
+                    <span class="plot-id">11_baseline_best_model_performance</span>
+                </div>
+                <h3 class="card-title">Best Model Performance per Feature Group</h3>
+                <div class="card-media">
+                    <img src="11_baseline_best_model_performance.png" alt="Best Model Performance per Feature Group" loading="lazy" class="thumbnail" onclick="openModal('11_baseline_best_model_performance', 'Best Model Performance per Feature Group', '11_baseline_best_model_performance.png', '11_baseline_best_model_performance.html')">
+                </div>
+                <div class="card-actions">
+                    <a href="11_baseline_best_model_performance.png" target="_blank" class="btn btn-png">Download PNG</a>
+                    <a href="11_baseline_best_model_performance.html" target="_blank" class="btn btn-interactive">Open Interactive</a>
+                </div>
+            </div>
+            
+    </div>
+
+    <div id="plotModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Figure Preview</h2>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-half">
+                    <div class="half-title">Static PNG (300 DPI Publication Quality)</div>
+                    <img id="modalImg" class="modal-img" src="" alt="PNG View">
+                </div>
+                <div class="modal-half">
+                    <div class="half-title">Interactive Plotly (Zoom, Pan, Tooltips, Legend Toggles)</div>
+                    <iframe id="modalIframe" src=""></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function filterCards() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            document.querySelectorAll('.figure-card').forEach(card => {
+                const text = card.innerText.toLowerCase();
+                card.style.display = text.includes(query) ? 'flex' : 'none';
+            });
+        }
+        function filterCat(cat) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            document.querySelectorAll('.figure-card').forEach(card => {
+                if (cat === 'all' || card.getAttribute('data-category') === cat) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+        function openModal(id, title, png, html) {
+            document.getElementById('modalTitle').innerText = id + ": " + title;
+            document.getElementById('modalImg').src = png;
+            document.getElementById('modalIframe').src = html;
+            document.getElementById('plotModal').style.display = 'block';
+        }
+        function closeModal() {
+            document.getElementById('plotModal').style.display = 'none';
+            document.getElementById('modalIframe').src = '';
+        }
+        window.onclick = function(e) {
+            if (e.target == document.getElementById('plotModal')) closeModal();
+        }
+    </script>
+</body>
+</html>
+        

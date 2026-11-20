@@ -1,0 +1,442 @@
+=== falgu_ml.ipynb ===
+
+Cell 4: # Cell 3: Explore the Dataset (EDA)
+  L34: fig, axes = plt.subplots(1, 2, figsize=(14, 5))
+  L45: plt.tight_layout()
+  L46: plt.show()
+  L129: plt.figure(figsize=(12, 6))
+  L131: plt.title('Feature Correlations with Soil Moisture', fontsize=14)
+  L132: plt.xlabel('Correlation')
+  L133: plt.grid(True, alpha=0.3)
+  L134: plt.tight_layout()
+  L135: plt.show()
+  L139: fig_corr_bar = px.bar(
+  L157: plt.figure(figsize=(14, 12))
+  L158: sns.heatmap(correlation_matrix, annot=True, cmap='coolwarm', center=0, fmt='.2f', linewidths=0.5)
+  L159: plt.title('Feature Correlation Matrix (Full Symmetric - Constants Excluded)', fontsize=16)
+  L160: plt.tight_layout()
+  L161: plt.show()
+  L164: fig_heatmap = px.imshow(
+
+Cell 14: # Cell 7d: Correlation Matrix & Heatmap for Final Feature Set
+  L27: plt.figure(figsize=(14, 12))
+  L28: sns.heatmap(
+  L37: plt.title(f'Correlation Matrix - Final Feature Set (Full Symmetric)\n({len(corr_matrix.columns)-1} Features + Target)', fontsize=14, pad=15)
+  L38: plt.xticks(rotation=45, ha='right', fontsize=10)
+  L39: plt.yticks(fontsize=10)
+  L40: plt.tight_layout()
+  L41: plt.show()
+  L44: fig_corr_final = px.imshow(
+  L56: plt.figure(figsize=(12, 8))
+  L62: plt.text(value + offset, bar.get_y() + bar.get_height()/2, f'{value:.2f}', va='center', fontsize=9, fontweight='bold')
+  L63: plt.axvline(x=0, color='black', linestyle='-', linewidth=0.5)
+  L64: plt.xlabel('Correlation with Soil Moisture', fontsize=12)
+  L65: plt.title('Feature Correlations with Target (Soil Moisture)', fontsize=14, pad=15)
+  L66: plt.grid(True, alpha=0.3, axis='x')
+  L67: plt.tight_layout()
+  L68: plt.show()
+  L71: fig_target_bar = px.bar(
+
+Cell 19: # Cell 9a: Baseline Models — Ridge, RF, XGBoost, LightGBM, Catboost
+  L169: fig, axes = plt.subplots(1, 3, figsize=(18, 5))
+  L192: plt.tight_layout()
+  L193: plt.show()
+  L196: fig, ax = plt.subplots(figsize=(10, 6))
+  L209: plt.tight_layout()
+  L210: plt.show()
+  L213: plt.figure(figsize=(14, 6))
+  L215: plt.plot(results[0]['y_true_test'][:n_show], label='Actual', color='black', linewidth=2)
+  L218: plt.plot(res['y_pred_test'][:n_show], label=res['model'], alpha=0.7, linewidth=1.2, color=color)
+  L220: plt.title(f'All Baseline Models: Test Set Predictions (first {n_show} points)')
+  L221: plt.xlabel('Test Timestep')
+  L222: plt.ylabel('Soil Moisture (kg/m²)')
+  L223: plt.legend()
+  L224: plt.grid(alpha=0.3)
+  L225: plt.tight_layout()
+  L226: plt.show()
+  L229: fig, axes = plt.subplots(2, 3, figsize=(18, 10))
+  L242: plt.tight_layout()
+  L243: plt.show()
+  L270: fig_base_r2 = px.bar(
+  L281: fig_base_rmse = px.bar(
+  L293: fig_base_ts = go.Figure()
+  L306: fig_base_overfit = go.Figure()
+
+Cell 20: # Cell 9b: Seasonal Performance Analysis — Train / Val / Test
+  L140: fig, axes = plt.subplots(1, 3, figsize=(20, 6))
+  L141: fig.suptitle('Seasonal R² — All Models', fontsize=14, fontweight='bold')
+  L151: plt.tight_layout()
+  L152: plt.show()
+  L155: fig, axes = plt.subplots(1, 3, figsize=(20, 6))
+  L156: fig.suptitle('Seasonal RMSE — All Models', fontsize=14, fontweight='bold')
+  L166: plt.tight_layout()
+  L167: plt.show()
+  L287: fig_season_bar = px.bar(
+
+Cell 22: # Cell 10 a: Build and Train GRU Model # ---- 1. Load sequence info ----
+  L65: fig, axes = plt.subplots(1, 2, figsize=(15, 5))
+  L79: plt.tight_layout()
+  L80: plt.show()
+
+Cell 23: #Cell 10 b: Evaluation # GRU — TRAIN / VAL / TEST METRICS # ============================================================================
+  L48: fig, axes = plt.subplots(1, 3, figsize=(18, 5))
+  L61: plt.tight_layout()
+  L62: plt.show()
+  L65: fig, axes = plt.subplots(1, 3, figsize=(18, 5))
+  L76: plt.tight_layout()
+  L77: plt.show()
+  L88: fig, ax = plt.subplots(figsize=(10, 6))
+  L106: plt.tight_layout()
+  L107: plt.show()
+  L110: fig_gru_eval_ts = go.Figure()
+  L121: fig_gru_scatter = px.scatter(
+
+Cell 27: # Evaluate All Horizons and Plot RMSE vs Forecast Horizon # ============================================================================
+  L27: fig, axes = plt.subplots(1, 3, figsize=(15, 5))
+  L51: plt.tight_layout()
+  L52: plt.show()
+
+Cell 29: # Cell 11 a: Build and Train LSTM Model
+  L54: plt.figure(figsize=(10, 5))
+  L55: plt.plot(lstm_history.history['loss'], label='Training Loss')
+  L56: plt.plot(lstm_history.history['val_loss'], label='Validation Loss')
+  L57: plt.title('LSTM Training History')
+  L58: plt.xlabel('Epoch')
+  L59: plt.ylabel('Loss (MSE, scaled units)')
+  L60: plt.legend()
+  L61: plt.grid(True, alpha=0.3)
+  L62: plt.show()
+
+Cell 30: #Cell 11 b: Evaluation # LSTM — TRAIN / VAL / TEST METRICS # ============================================================================
+  L48: fig, axes = plt.subplots(1, 3, figsize=(18, 5))
+  L61: plt.tight_layout()
+  L62: plt.show()
+  L65: fig, axes = plt.subplots(1, 3, figsize=(18, 5))
+  L76: plt.tight_layout()
+  L77: plt.show()
+  L88: fig, ax = plt.subplots(figsize=(10, 6))
+  L106: plt.tight_layout()
+  L107: plt.show()
+  L110: fig_lstm_eval_ts = go.Figure()
+  L121: fig_lstm_scatter = px.scatter(
+  L142: fig_lstm_bars = go.Figure()
+
+Cell 31: # Cell 11c: Build and Train Multi-Horizon LSTM Model
+  L67: plt.figure(figsize=(10, 5))
+  L68: plt.plot(multi_lstm_history.history['loss'], label='Training Loss')
+  L69: plt.plot(multi_lstm_history.history['val_loss'], label='Validation Loss')
+  L70: plt.title('Multi-Horizon LSTM Training History (all horizons combined)')
+  L71: plt.xlabel('Epoch')
+  L72: plt.ylabel('Loss (MSE, scaled units, averaged across horizons)')
+  L73: plt.legend()
+  L74: plt.grid(True, alpha=0.3)
+  L75: plt.show()
+
+Cell 32: # Cell 11 d:Evaluate Multi-Horizon LSTM — separate metrics per horizon
+  L11: fig, axes = plt.subplots(2, 2, figsize=(16, 10))
+  L39: plt.tight_layout()
+  L40: plt.show()
+
+Cell 34: # Cell 12 a: Build and Train Bidirectional LSTM Model
+  L60: plt.figure(figsize=(10, 5))
+  L61: plt.plot(bilstm_history.history['loss'], label='Training Loss')
+  L62: plt.plot(bilstm_history.history['val_loss'], label='Validation Loss')
+  L63: plt.title('Bidirectional LSTM Training History')
+  L64: plt.xlabel('Epoch')
+  L65: plt.ylabel('Loss (MSE, scaled units)')
+  L66: plt.legend()
+  L67: plt.grid(True, alpha=0.3)
+  L68: plt.show()
+
+Cell 35: #Cell 12 b: Evaluation # BILSTM — TRAIN / VAL / TEST METRICS # ============================================================================
+  L48: fig, axes = plt.subplots(1, 3, figsize=(18, 5))
+  L61: plt.tight_layout()
+  L62: plt.show()
+  L65: fig, axes = plt.subplots(1, 3, figsize=(18, 5))
+  L76: plt.tight_layout()
+  L77: plt.show()
+  L88: fig, ax = plt.subplots(figsize=(10, 6))
+  L106: plt.tight_layout()
+  L107: plt.show()
+  L110: fig_bilstm_ts = go.Figure()
+
+Cell 36: # Cell 12 c: Build and Train Multi-Horizon Bidirectional LSTM Model
+  L57: plt.figure(figsize=(10, 5))
+  L58: plt.plot(multi_bilstm_history.history['loss'], label='Training Loss')
+  L59: plt.plot(multi_bilstm_history.history['val_loss'], label='Validation Loss')
+  L60: plt.title('Multi-Horizon Bidirectional LSTM Training History (all horizons combined)')
+  L61: plt.xlabel('Epoch')
+  L62: plt.ylabel('Loss (MSE, scaled units, averaged across horizons)')
+  L63: plt.legend()
+  L64: plt.grid(True, alpha=0.3)
+  L65: plt.show()
+
+Cell 37: # Cell 12 d: Evaluate Multi-Horizon BiLSTM
+  L11: fig, axes = plt.subplots(2, 2, figsize=(16, 10))
+  L39: plt.tight_layout()
+  L40: plt.show()
+
+Cell 39: # CELL 13a: ECHO STATE NETWORK (RESERVOIR COMPUTING) # ============================================================================
+  L227: fig, axes = plt.subplots(2, 2, figsize=(14, 10))
+  L269: plt.suptitle(f'Echo State Network (ESN) - Day-Ahead Soil Moisture Forecast\n'
+  L272: plt.tight_layout()
+  L273: plt.show()
+
+Cell 41: # Cell 13 c Optuna Tuning — Echo State Network
+  L114: fig, axes = plt.subplots(1, 2, figsize=(14, 5))
+  L152: plt.tight_layout()
+  L153: plt.show()
+  L210: fig, axes = plt.subplots(1, 2, figsize=(14, 5))
+  L233: plt.tight_layout()
+  L234: plt.show()
+
+Cell 42: # Cell 13 d: Complete ESN Comparison - FULL VISUALIZATION
+  L117: fig, axes = plt.subplots(1, 3, figsize=(18, 5))
+  L163: plt.tight_layout()
+  L164: plt.show()
+  L171: fig, axes = plt.subplots(1, 2, figsize=(14, 6))
+  L197: plt.tight_layout()
+  L198: plt.show()
+  L205: fig, axes = plt.subplots(2, 1, figsize=(14, 8))
+  L232: plt.tight_layout()
+  L233: plt.show()
+  L240: fig, ax = plt.subplots(figsize=(14, 6))
+  L256: plt.tight_layout()
+  L257: plt.show()
+
+Cell 43: # Cell 13 e : Multi-Day Soil Moisture Forecasting with ESN (Reservoir Computing)(today created)
+  L265: fig, axes = plt.subplots(1, 3, figsize=(14, 6))
+  L304: plt.tight_layout()
+  L305: plt.show()
+  L311: fig, axes = plt.subplots(2, 2, figsize=(16, 10))
+  L332: plt.tight_layout()
+  L333: plt.show()
+  L339: fig, axes = plt.subplots(2, 2, figsize=(16, 10))
+  L361: plt.tight_layout()
+  L362: plt.show()
+
+Cell 44: # Cell 13 f:ESN with Different Lag Combinations and Seasonal Features
+  L323: fig, axes = plt.subplots(2, 2, figsize=(14, 10))
+  L346: plt.tight_layout()
+  L347: plt.show()
+
+Cell 46: # Cell 14 a: Build and Train PINN
+  L529: fig, axes = plt.subplots(2, 3, figsize=(18, 10))
+  L595: plt.tight_layout()
+  L596: plt.savefig('pinn_v4_results.png', dpi=150, bbox_inches='tight')
+  L597: plt.show()
+
+Cell 47: # Cell 14 b: Evaluation # PINN — TRAIN / VAL / TEST METRICS & GRAPHS # ============================================================================
+  L54: fig, axes = plt.subplots(1, 3, figsize=(18, 5))
+  L69: plt.tight_layout()
+  L70: plt.show()
+  L73: fig, axes = plt.subplots(1, 3, figsize=(18, 5))
+  L83: plt.tight_layout()
+  L84: plt.show()
+  L95: fig, ax = plt.subplots(figsize=(10, 6))
+  L113: plt.tight_layout()
+  L114: plt.show()
+
+Cell 48: #Cell 14 c: # Plot the full water balance
+  L3: fig, axes = plt.subplots(2, 2, figsize=(12, 10))
+  L28: plt.tight_layout()
+  L29: plt.show()
+
+Cell 49: # Cell 14 d: Multi-Horizon PINN Forecasting
+  L409: fig, axes = plt.subplots(1, 3, figsize=(18, 4.5))
+  L429: plt.tight_layout()
+  L430: plt.savefig('pinn_multihorizon_metrics_v4.png', dpi=150, bbox_inches='tight')
+  L431: plt.show()
+  L433: fig, axes = plt.subplots(2, 2, figsize=(16, 9))
+  L448: plt.suptitle('PINN Multi-Horizon Forecasts: Actual vs Predicted (v4 Physics)', fontsize=14, y=1.02)
+  L449: plt.tight_layout()
+  L450: plt.savefig('pinn_multihorizon_forecasts_v4.png', dpi=150, bbox_inches='tight')
+  L451: plt.show()
+
+Cell 51: # Cell 15 a: Build and Train CNN-LSTM Hybrid Model
+  L101: fig, axes = plt.subplots(1, 2, figsize=(14, 5))
+  L122: plt.tight_layout()
+  L123: plt.show()
+  L179: fig, axes = plt.subplots(1, 2, figsize=(14, 5))
+  L204: plt.tight_layout()
+  L205: plt.show()
+
+Cell 52: #Cell 15 b: Evaluation # CNN-LSTM — TRAIN / VAL / TEST METRICS # ============================================================================
+  L48: fig, axes = plt.subplots(1, 3, figsize=(18, 5))
+  L61: plt.tight_layout()
+  L62: plt.show()
+  L65: fig, axes = plt.subplots(1, 3, figsize=(18, 5))
+  L76: plt.tight_layout()
+  L77: plt.show()
+  L88: fig, ax = plt.subplots(figsize=(10, 6))
+  L106: plt.tight_layout()
+  L107: plt.show()
+
+Cell 53: # Cell 15c: Multi-Day Forecasting with CNN-LSTM Hybrid Model # 1, 3, 5, 7 day ahead forecasts
+  L144: fig, axes = plt.subplots(1, 3, figsize=(15, 4))
+  L179: plt.tight_layout()
+  L180: plt.show()
+  L186: fig, axes = plt.subplots(2, 2, figsize=(16, 10))
+  L207: plt.tight_layout()
+  L208: plt.show()
+  L214: fig, axes = plt.subplots(2, 2, figsize=(16, 10))
+  L236: plt.tight_layout()
+  L237: plt.show()
+  L243: fig, axes = plt.subplots(2, 2, figsize=(14, 10))
+  L269: plt.tight_layout()
+  L270: plt.show()
+
+Cell 55: # Cell 16 a: TCN-LSTM Hybrid Model for Soil Moisture Forecasting
+  L122: fig, axes = plt.subplots(1, 2, figsize=(14, 5))
+  L142: plt.tight_layout()
+  L143: plt.show()
+  L215: fig, axes = plt.subplots(1, 2, figsize=(14, 5))
+  L240: plt.tight_layout()
+  L241: plt.show()
+
+Cell 56: #Cell 16 b: Evaluation # TCN-LSTM — TRAIN / VAL / TEST METRICS # ============================================================================
+  L48: fig, axes = plt.subplots(1, 3, figsize=(18, 5))
+  L61: plt.tight_layout()
+  L62: plt.show()
+  L65: fig, axes = plt.subplots(1, 3, figsize=(18, 5))
+  L76: plt.tight_layout()
+  L77: plt.show()
+  L88: fig, ax = plt.subplots(figsize=(10, 6))
+  L106: plt.tight_layout()
+  L107: plt.show()
+
+Cell 57: # Cell 16 c: TCN-LSTM Forecasting
+  L217: fig, axes = plt.subplots(1, 3, figsize=(15, 4))
+  L252: plt.tight_layout()
+  L253: plt.show()
+  L259: fig, axes = plt.subplots(2, 3, figsize=(16, 10))
+  L290: plt.tight_layout()
+  L291: plt.show()
+  L297: fig, axes = plt.subplots(2, 3, figsize=(16, 10))
+  L327: plt.tight_layout()
+  L328: plt.show()
+
+Cell 60: # WAVELET ANALYSIS USING STANDALONE MODEL # DEFINITIVE WAVELET ANALYSIS – All Models (Auto‑load, U‑shape) # ============================================================================
+  L128: fig, axes = plt.subplots(1, 3, figsize=(18, 5))
+  L129: fig.suptitle('Wavelet Frequency‑Band Performance (Low → High)', fontsize=14, fontweight='bold')
+  L155: plt.tight_layout()
+  L156: plt.savefig('wavelet_ushape_all_models.png', dpi=150, bbox_inches='tight')
+  L157: plt.show()
+  L162: fig, ax = plt.subplots(figsize=(10, max(4, len(preds)*0.6)))
+  L168: plt.colorbar(im, ax=ax, label='R²')
+  L174: plt.tight_layout()
+  L175: plt.savefig('wavelet_heatmap_all_models.png', dpi=150, bbox_inches='tight')
+  L176: plt.show()
+
+Cell 65: # Cell 24b: GRU with 30-Day Sequences
+  L73: fig, ax = plt.subplots(figsize=(10, 4))
+  L78: plt.tight_layout(); plt.show()
+
+Cell 66: # Cell 24c: LSTM with 30-Day Sequences
+  L64: fig, ax = plt.subplots(figsize=(10, 4))
+  L69: plt.tight_layout(); plt.show()
+
+Cell 67: # Cell 24d: BiLSTM with 30-Day Sequences
+  L65: fig, ax = plt.subplots(figsize=(10, 4))
+  L70: plt.tight_layout(); plt.show()
+
+Cell 68: # Cell 24e: CNN-LSTM with 30-Day Sequences
+  L80: fig, ax = plt.subplots(figsize=(10, 4))
+  L85: plt.tight_layout(); plt.show()
+
+Cell 69: # Cell 24f: TCN-LSTM with 30-Day Sequences
+  L77: fig, ax = plt.subplots(figsize=(10, 4))
+  L82: plt.tight_layout(); plt.show()
+
+Cell 73: # Cell 26: CWT Power Spectrum — All 7 Models (Classic COI U-Shape)
+  L168: fig, ax = plt.subplots(figsize=(16, 10))
+  L172: plt.tight_layout()
+  L173: plt.savefig('cwt_actual.png', dpi=150, bbox_inches='tight')
+  L174: plt.show()
+  L187: fig, axes = plt.subplots(nrows, ncols,
+  L204: fig.suptitle(
+  L209: plt.tight_layout()
+  L210: plt.savefig('cwt_all_models.png', dpi=150, bbox_inches='tight')
+  L211: plt.show()
+  L219: fig, axes = plt.subplots(nrows, ncols,
+  L246: fig.suptitle(
+  L251: plt.tight_layout()
+  L252: plt.savefig('cwt_residuals_all_models.png', dpi=150, bbox_inches='tight')
+  L253: plt.show()
+  L264: fig, axes = plt.subplots(1, 2, figsize=(22, 8))
+  L276: fig.suptitle(
+  L280: plt.tight_layout()
+  L281: plt.savefig(f'cwt_comparison_{first_model}.png', dpi=150, bbox_inches='tight')
+  L282: plt.show()
+
+Cell 74: # WAVELET ANALYSIS — ALL MODELS (DWT band R² + CWT power spectra) # ============================================================================
+  L116: fig, axes = plt.subplots(1, 2, figsize=(16, 6))
+  L117: fig.suptitle('Wavelet Frequency-Band Analysis — All Models\n'
+  L159: plt.tight_layout()
+  L160: plt.savefig('wavelet_ushape.png', dpi=DPI, bbox_inches='tight')
+  L161: plt.show()
+  L168: fig, ax = plt.subplots(figsize=(10, max(4, len(model_names)*0.7)))
+  L170: plt.colorbar(im, ax=ax, label='R²')
+  L182: plt.tight_layout()
+  L183: plt.savefig('wavelet_heatmap.png', dpi=DPI, bbox_inches='tight')
+  L184: plt.show()
+  L262: fig, ax = plt.subplots(figsize=(16, 7))
+  L266: plt.tight_layout()
+  L267: plt.savefig('cwt_actual.png', dpi=DPI, bbox_inches='tight')
+  L268: plt.show()
+  L277: fig, axes = plt.subplots(nrows, ncols,
+  L292: fig.suptitle('CWT power spectra — all models\n'
+  L295: plt.savefig('cwt_all_models.png', dpi=DPI, bbox_inches='tight')
+  L296: plt.show()
+  L301: fig, axes = plt.subplots(nrows, ncols,
+  L323: fig.suptitle('CWT of prediction residuals — all models\n'
+  L326: plt.savefig('cwt_residuals.png', dpi=DPI, bbox_inches='tight')
+  L327: plt.show()
+  L336: fig, axes = plt.subplots(LEVEL+2, 1, figsize=(15, 2.8*(LEVEL+2)),
+  L338: fig.suptitle(f'Wavelet band reconstruction — {target_model} vs ground truth',
+  L366: plt.savefig(f'wavelet_bands_{target_model}.png', dpi=DPI, bbox_inches='tight')
+  L367: plt.show()
+  L395: fig_dwt_ushape = go.Figure()
+  L422: fig_dwt_heat = px.imshow(
+
+Cell 75: # WAVELET ANALYSIS — ALL MODELS (DWT band R² + CWT power spectra) # Full U-arc, fixed max_period=1024, subplots for CWT & residuals # ============================================================================
+  L101: fig, axes = plt.subplots(1, 2, figsize=(16, 6))
+  L102: fig.suptitle('Wavelet Frequency-Band Analysis — All Models\n'
+  L132: plt.tight_layout()
+  L133: plt.savefig('wavelet_ushape.png', dpi=DPI, bbox_inches='tight')
+  L134: plt.show(); print("Saved: wavelet_ushape.png")
+  L140: fig, ax = plt.subplots(figsize=(10, max(4, len(model_names)*0.7)))
+  L142: plt.colorbar(im, ax=ax, label='R²')
+  L153: plt.tight_layout()
+  L154: plt.savefig('wavelet_heatmap.png', dpi=DPI, bbox_inches='tight')
+  L155: plt.show(); print("Saved: wavelet_heatmap.png")
+  L230: fig, ax = plt.subplots(figsize=(16, 8))
+  L234: plt.tight_layout()
+  L235: plt.savefig('cwt_actual.png', dpi=DPI, bbox_inches='tight')
+  L236: plt.show(); print("Saved: cwt_actual.png")
+  L243: fig, axes = plt.subplots(rows, cols, figsize=(18, 5*rows))
+  L256: plt.tight_layout()
+  L257: plt.savefig('cwt_all_models_subplots.png', dpi=DPI, bbox_inches='tight')
+  L258: plt.show(); print("Saved: cwt_all_models_subplots.png")
+  L262: fig, axes = plt.subplots(rows, cols, figsize=(18, 5*rows))
+  L278: plt.tight_layout()
+  L279: plt.savefig('cwt_all_residuals_subplots.png', dpi=DPI, bbox_inches='tight')
+  L280: plt.show(); print("Saved: cwt_all_residuals_subplots.png")
+  L286: fig, axes = plt.subplots(LEVEL+2, 1, figsize=(15, 2.8*(LEVEL+2)),
+  L288: fig.suptitle(f'Wavelet Band Reconstruction — {target_model} vs Ground Truth',
+  L307: plt.savefig(f'wavelet_bands_{target_model}.png', dpi=DPI, bbox_inches='tight')
+  L308: plt.show(); print(f"\nSaved: wavelet_bands_{target_model}.png")
+  L314: fig, axes = plt.subplots(2, 1, figsize=(14, 10))
+  L326: plt.tight_layout()
+  L327: plt.savefig(f'{best_model}_timeseries_comparison.png', dpi=DPI, bbox_inches='tight')
+  L328: plt.show(); print(f"Saved: {best_model}_timeseries_comparison.png")
+  L331: fig, ax = plt.subplots(figsize=(8, 8))
+  L339: plt.tight_layout()
+  L340: plt.savefig(f'{best_model}_scatter.png', dpi=DPI, bbox_inches='tight')
+  L341: plt.show(); print(f"Saved: {best_model}_scatter.png")
+  L345: fig, ax = plt.subplots(figsize=(8, 5))
+  L351: plt.tight_layout()
+  L352: plt.savefig(f'{best_model}_residuals.png', dpi=DPI, bbox_inches='tight')
+  L353: plt.show(); print(f"Saved: {best_model}_residuals.png")
+  L370: fig_best_ts = go.Figure()
+  L382: fig_best_scatter = px.scatter(

@@ -1,0 +1,92 @@
+NOTEBOOK: paired_model.ipynb
+Total cells: 16
+
+--- Cell 0 (Code) ---
+Header: # Cell 1: Imports and Setup | 
+
+--- Cell 2 (Code) ---
+Header: # Cell 3: Explore the Dataset (EDA) | 
+   axes[0].hist(df[target_col], bins=50, color='skyblue', edgecolor='black', alpha=0.7)
+   axes[0].set_title('Soil Moisture Distribution', fontsize=14)
+   axes[0].set_xlabel('Soil Moisture (kg/m²)')
+   axes[0].set_ylabel('Frequency')
+   axes[0].grid(True, alpha=0.3)
+   axes[1].boxplot(df[target_col])
+   axes[1].set_title('Soil Moisture Boxplot', fontsize=14)
+   axes[1].set_ylabel('Soil Moisture (kg/m²)')
+   axes[1].grid(True, alpha=0.3)
+   plt.tight_layout()
+   plt.show()
+   fig_dist.show()
+   plt.figure(figsize=(12, 6))
+   plt.title('Feature Correlations with Soil Moisture', fontsize=14)
+   plt.xlabel('Correlation')
+   plt.grid(True, alpha=0.3)
+   plt.tight_layout()
+   plt.show()
+   fig_corr_bar.show()
+   plt.figure(figsize=(14, 12))
+   sns.heatmap(correlation_matrix, annot=True, cmap='coolwarm', center=0, fmt='.2f', linewidths=0.5)
+   plt.title('Feature Correlation Matrix (Full Symmetric - Constants Excluded)', fontsize=16)
+   plt.tight_layout()
+   plt.show()
+   fig_heatmap = px.imshow(
+   fig_heatmap.show()
+
+--- Cell 8 (Code) ---
+Header: # Cell 7d: Correlation Matrix & Heatmap for Final Feature Set | 
+   plt.figure(figsize=(12, 10))
+   sns.heatmap(
+   plt.title(f'Correlation Matrix - Final Feature Set (Full Symmetric)\n({len(corr_matrix.columns)-1} Features + Target)', fontsize=14, pad=15)
+   plt.tight_layout()
+   plt.show()
+   fig_corr_final = px.imshow(
+   fig_corr_final.show()
+   plt.figure(figsize=(10, 6))
+   plt.text(value + offset, bar.get_y() + bar.get_height()/2, f'{value:.2f}', va='center', fontsize=9)
+   plt.title('Feature Correlations with Target (Soil Moisture)', fontsize=14, pad=20)
+   plt.xlabel('Correlation Coefficient')
+   plt.grid(axis='x', alpha=0.3)
+   plt.tight_layout()
+   plt.show()
+   fig_target_bar.show()
+
+--- Cell 15 (Code) ---
+Header: # Cell: Baseline Models Plots for All Feature Groups | 
+   ax.set_title(f'{metric} by Feature Group', fontsize=14)
+   plt.tight_layout()
+   plt.show()
+   ax.set_title(f'{title} vs Number of Features', fontsize=14)
+   plt.tight_layout()
+   plt.show()
+   plt.figure(figsize=(10, 6))
+   sns.heatmap(pivot_r2, annot=True, fmt='.4f', cmap='RdYlGn', center=0.5,
+   plt.title('R² Heatmap: Feature Groups vs Models')
+   plt.xlabel('Model')
+   plt.ylabel('Feature Group')
+   plt.tight_layout()
+   plt.show()
+   plt.figure(figsize=(10, 6))
+   sns.heatmap(pivot_rmse, annot=True, fmt='.4f', cmap='RdYlGn_r',
+   plt.title('RMSE Heatmap: Feature Groups vs Models (lower is better)')
+   plt.xlabel('Model')
+   plt.ylabel('Feature Group')
+   plt.tight_layout()
+   plt.show()
+   sns.boxplot(data=summary_df, x='Model', y=metric, ax=ax, palette='Set2')
+   ax.set_title(f'{metric} Distribution Across All Feature Groups', fontsize=14)
+   plt.tight_layout()
+   plt.show()
+   plt.figure(figsize=(10, 6))
+   ax1.set_title('Best Model Performance per Feature Group')
+   plt.tight_layout()
+   plt.show()
+   fig_b_r2.show()
+   fig_b_rmse.show()
+   fig_lines.show()
+   fig_p_r2 = px.imshow(
+   fig_p_r2.show()
+   fig_paired_r2.show()
+   fig_paired_rmse.show()
+   fig_paired_heat = px.imshow(
+   fig_paired_heat.show()

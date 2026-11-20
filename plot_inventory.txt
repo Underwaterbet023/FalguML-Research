@@ -1,0 +1,396 @@
+=== FALGU_ML.IPYNB PLOT CELLS (39) ===
+
+--- Cell 4 ---
+  fig, axes = plt.subplots(1, 2, figsize=(14, 5))
+  axes[0].set_title('Soil Moisture Distribution', fontsize=14)
+  axes[1].set_title('Soil Moisture Boxplot', fontsize=14)
+  plt.figure(figsize=(12, 6))
+  plt.title('Feature Correlations with Soil Moisture', fontsize=14)
+  fig_corr_bar = px.bar(
+  plt.figure(figsize=(14, 12))
+  plt.title('Feature Correlation Matrix (Full Symmetric - Constants Excluded)', fontsize=16)
+  fig_heatmap = px.imshow(
+
+--- Cell 14 ---
+  plt.figure(figsize=(14, 12))
+  plt.title(f'Correlation Matrix - Final Feature Set (Full Symmetric)\n({len(corr_matrix.columns)-1} Features + Target)', fontsize=14, pad=15)
+  fig_corr_final = px.imshow(
+  plt.figure(figsize=(12, 8))
+  plt.title('Feature Correlations with Target (Soil Moisture)', fontsize=14, pad=15)
+  fig_target_bar = px.bar(
+
+--- Cell 19 ---
+  fig, axes = plt.subplots(1, 3, figsize=(18, 5))
+  axes[0].set_title('Test RMSE (lower is better)')
+  axes[1].set_title('Test MAE (lower is better)')
+  axes[2].set_title('Test R² (higher is better)')
+  fig, ax = plt.subplots(figsize=(10, 6))
+  ax.set_title('Train vs Test R² – Overfitting Diagnosis')
+  plt.figure(figsize=(14, 6))
+  plt.title(f'All Baseline Models: Test Set Predictions (first {n_show} points)')
+  fig, axes = plt.subplots(2, 3, figsize=(18, 10))
+  ax.set_title(f"{res['model']}\nμ={residuals.mean():.3f}, σ={residuals.std():.3f}")
+  fig_base_r2 = px.bar(
+  fig_base_rmse = px.bar(
+  fig_base_ts = go.Figure()
+  fig_base_overfit = go.Figure()
+
+--- Cell 20 ---
+  fig, axes = plt.subplots(1, 3, figsize=(20, 6))
+  fig.suptitle('Seasonal R² — All Models', fontsize=14, fontweight='bold')
+  ax.set_title(f'{split_name} R² by Season', fontsize=12)
+  fig, axes = plt.subplots(1, 3, figsize=(20, 6))
+  fig.suptitle('Seasonal RMSE — All Models', fontsize=14, fontweight='bold')
+  ax.set_title(f'{split_name} RMSE by Season', fontsize=12)
+  fig_season_bar = px.bar(
+
+--- Cell 22 ---
+  fig, axes = plt.subplots(1, 2, figsize=(15, 5))
+  axes[0].set_title('Loss (MSE)')
+  axes[1].set_title('MAE')
+
+--- Cell 23 ---
+  fig, axes = plt.subplots(1, 3, figsize=(18, 5))
+  ax.set_title(f'{label} Set (first {n_show} samples)')
+  fig, axes = plt.subplots(1, 3, figsize=(18, 5))
+  ax.set_title(f'{label} Set\nRMSE={np.sqrt(mean_squared_error(y_true, y_pred)):.4f}, R²={r2_score(y_true, y_pred):.4f}')
+  fig, ax = plt.subplots(figsize=(10, 6))
+  ax.set_title('LSTM Performance Metrics across Splits')
+  fig_gru_eval_ts = go.Figure()
+  fig_gru_scatter = px.scatter(
+
+--- Cell 27 ---
+  fig, axes = plt.subplots(1, 3, figsize=(15, 5))
+  axes[0].set_title('RMSE vs Forecast Horizon (GRU)')
+  axes[1].set_title('MAE vs Forecast Horizon (GRU)')
+  axes[2].set_title('R² vs Forecast Horizon (GRU)')
+
+--- Cell 29 ---
+  plt.figure(figsize=(10, 5))
+  plt.title('LSTM Training History')
+
+--- Cell 30 ---
+  fig, axes = plt.subplots(1, 3, figsize=(18, 5))
+  ax.set_title(f'{label} Set (first {n_show} samples)')
+  fig, axes = plt.subplots(1, 3, figsize=(18, 5))
+  ax.set_title(f'{label} Set\nRMSE={np.sqrt(mean_squared_error(y_true, y_pred)):.4f}, R²={r2_score(y_true, y_pred):.4f}')
+  fig, ax = plt.subplots(figsize=(10, 6))
+  ax.set_title('LSTM Performance Metrics across Splits')
+  fig_lstm_eval_ts = go.Figure()
+  fig_lstm_scatter = px.scatter(
+  fig_lstm_bars = go.Figure()
+
+--- Cell 31 ---
+  plt.figure(figsize=(10, 5))
+  plt.title('Multi-Horizon LSTM Training History (all horizons combined)')
+
+--- Cell 32 ---
+  fig, axes = plt.subplots(2, 2, figsize=(16, 10))
+  axes[idx].set_title(f'{h}-Day-Ahead Forecast — LSTM (R²={r2_h:.3f}, RMSE={rmse_h:.3f})')
+
+--- Cell 34 ---
+  plt.figure(figsize=(10, 5))
+  plt.title('Bidirectional LSTM Training History')
+
+--- Cell 35 ---
+  fig, axes = plt.subplots(1, 3, figsize=(18, 5))
+  ax.set_title(f'{label} Set (first {n_show} samples)')
+  fig, axes = plt.subplots(1, 3, figsize=(18, 5))
+  ax.set_title(f'{label} Set\nRMSE={np.sqrt(mean_squared_error(y_true, y_pred)):.4f}, R²={r2_score(y_true, y_pred):.4f}')
+  fig, ax = plt.subplots(figsize=(10, 6))
+  ax.set_title('BiLSTM Performance Metrics across Splits')
+  fig_bilstm_ts = go.Figure()
+
+--- Cell 36 ---
+  plt.figure(figsize=(10, 5))
+  plt.title('Multi-Horizon Bidirectional LSTM Training History (all horizons combined)')
+
+--- Cell 37 ---
+  fig, axes = plt.subplots(2, 2, figsize=(16, 10))
+  axes[idx].set_title(f'{h}-Day-Ahead Forecast — BiLSTM (R²={r2_h:.3f}, RMSE={rmse_h:.3f})')
+
+--- Cell 39 ---
+  fig, axes = plt.subplots(2, 2, figsize=(14, 10))
+  ax.set_title('ESN: Actual vs Predicted (Test Set)', fontsize=13)
+  ax.set_title(f'ESN: Predicted vs Actual (R² = {r2_esn:.4f})', fontsize=13)
+  ax.set_title('ESN: Residuals Over Time', fontsize=13)
+  ax.set_title('ESN: Residual Distribution', fontsize=13)
+  plt.suptitle(f'Echo State Network (ESN) - Day-Ahead Soil Moisture Forecast\n'
+
+--- Cell 41 ---
+  fig, axes = plt.subplots(1, 2, figsize=(14, 5))
+  axes[0].set_title('Optuna Optimization History', fontsize=13)
+  axes[1].set_title('Hyperparameter Importance', fontsize=13)
+  axes[1].set_title('Hyperparameter Importance', fontsize=13)
+  fig, axes = plt.subplots(1, 2, figsize=(14, 5))
+  axes[0].set_title(f'Optimized ESN: Predictions vs Actual\nR² = {r2_esn:.4f}, RMSE = {rmse_esn:.4f}', fontsize=12)
+  axes[1].set_title('Optimized ESN: Actual vs Predicted (First 200 Samples)', fontsize=12)
+
+--- Cell 42 ---
+  fig, axes = plt.subplots(1, 3, figsize=(18, 5))
+  axes[0].set_title('RMSE Comparison (lower is better)', fontsize=13)
+  axes[1].set_title('MAE Comparison (lower is better)', fontsize=13)
+  axes[2].set_title('R2 Comparison (higher is better)', fontsize=13)
+  fig, axes = plt.subplots(1, 2, figsize=(14, 6))
+  ax.set_title(f'Original ESN\nR2 = {esn_results["r2"]:.4f}, RMSE = {esn_results["rmse"]:.4f}', fontsize=12)
+  ax.set_title(f'Optimized ESN\nR2 = {esn_optimized_results["r2"]:.4f}, RMSE = {esn_optimized_results["rmse"]:.4f}', fontsize=12)
+  fig, axes = plt.subplots(2, 1, figsize=(14, 8))
+  ax.set_title(f'Original ESN: Actual vs Predicted (First {n_show} Samples)', fontsize=12)
+  ax.set_title(f'Optimized ESN: Actual vs Predicted (First {n_show} Samples)', fontsize=12)
+  fig, ax = plt.subplots(figsize=(14, 6))
+  ax.set_title('ESN Comparison: Original vs Optimized (First 150 Samples)', fontsize=13)
+
+--- Cell 43 ---
+  fig, axes = plt.subplots(1, 3, figsize=(14, 6))
+  axes[0].set_title('RMSE vs Forecast Horizon', fontsize=13)
+  axes[1].set_title('MAE vs Forecast Horizon', fontsize=13)
+  axes[2].set_title('R² vs Forecast Horizon', fontsize=13)
+  fig, axes = plt.subplots(2, 2, figsize=(16, 10))
+  ax.set_title(f'{horizon}-Day Ahead Forecast\nRMSE={rmse:.4f}, R²={r2:.4f}', fontsize=12)
+  fig, axes = plt.subplots(2, 2, figsize=(16, 10))
+  ax.set_title(f'{horizon}-Day Ahead Forecast\nRMSE={rmse:.4f}, R²={r2:.4f}', fontsize=12)
+
+--- Cell 44 ---
+  fig, axes = plt.subplots(2, 2, figsize=(14, 10))
+  ax.set_title(f'{horizon}-Month Forecast - R2 by Lag Combination', fontsize=12)
+
+--- Cell 46 ---
+  fig, axes = plt.subplots(2, 3, figsize=(18, 10))
+  axes[0, 0].set_title('Training Losses')
+  axes[0, 1].set_title('Physics Weight & Share')
+  axes[0, 2].set_title('Water Balance Residual')
+  axes[1, 0].set_title('AET and Stress Factor')
+  axes[1, 1].set_title(f'Predictions (R² = {results["metrics"]["r2"]:.3f})')
+  axes[1, 2].set_title('Validation R²')
+  plt.savefig('pinn_v4_results.png', dpi=150, bbox_inches='tight')
+
+--- Cell 47 ---
+  fig, axes = plt.subplots(1, 3, figsize=(18, 5))
+  ax.set_title(f'{label} Set (first {n_show} samples)')
+  fig, axes = plt.subplots(1, 3, figsize=(18, 5))
+  ax.set_title(f'{label} Set\nRMSE={np.sqrt(mean_squared_error(y_true, y_pred)):.4f}, R²={r2_score(y_true, y_pred):.4f}')
+  fig, ax = plt.subplots(figsize=(10, 6))
+  ax.set_title('PINN Performance Metrics across Splits')
+
+--- Cell 48 ---
+  fig, axes = plt.subplots(2, 2, figsize=(12, 10))
+  axes[0, 0].set_title('Soil Moisture Prediction')
+  axes[0, 1].set_title('Water Balance Residual Distribution')
+  axes[1, 0].set_title('Stress Factor vs Soil Moisture')
+  axes[1, 1].set_title('AET vs Water Balance Residual')
+
+--- Cell 49 ---
+  fig, axes = plt.subplots(1, 3, figsize=(18, 4.5))
+  axes[0].set_title('RMSE vs Forecast Horizon', fontsize=12)
+  axes[1].set_title('MAE vs Forecast Horizon', fontsize=12)
+  axes[2].set_title('R² vs Forecast Horizon', fontsize=12)
+  plt.savefig('pinn_multihorizon_metrics_v4.png', dpi=150, bbox_inches='tight')
+  fig, axes = plt.subplots(2, 2, figsize=(16, 9))
+  ax.set_title(f'{h}-day-ahead (R²={r2_h:.4f}, RMSE={rmse_h:.3f})', fontsize=11)
+  plt.suptitle('PINN Multi-Horizon Forecasts: Actual vs Predicted (v4 Physics)', fontsize=14, y=1.02)
+  plt.savefig('pinn_multihorizon_forecasts_v4.png', dpi=150, bbox_inches='tight')
+
+--- Cell 51 ---
+  fig, axes = plt.subplots(1, 2, figsize=(14, 5))
+  axes[0].set_title('CNN-LSTM Training History - Loss', fontsize=13)
+  axes[1].set_title('CNN-LSTM Training History - MAE', fontsize=13)
+  fig, axes = plt.subplots(1, 2, figsize=(14, 5))
+  axes[0].set_title(f'CNN-LSTM: Predictions vs Actual\nR2 = {r2_test:.4f}, RMSE = {rmse_test:.4f}', fontsize=12)
+  axes[1].set_title('CNN-LSTM: Actual vs Predicted (First 200 Test Samples)', fontsize=12)
+
+--- Cell 52 ---
+  fig, axes = plt.subplots(1, 3, figsize=(18, 5))
+  ax.set_title(f'{label} Set (first {n_show} samples)')
+  fig, axes = plt.subplots(1, 3, figsize=(18, 5))
+  ax.set_title(f'{label} Set\nRMSE={np.sqrt(mean_squared_error(y_true, y_pred)):.4f}, R²={r2_score(y_true, y_pred):.4f}')
+  fig, ax = plt.subplots(figsize=(10, 6))
+  ax.set_title('CNN-LSTM Performance Metrics across Splits')
+
+--- Cell 53 ---
+  fig, axes = plt.subplots(1, 3, figsize=(15, 4))
+  axes[0].set_title('RMSE vs Forecast Horizon', fontsize=13)
+  axes[1].set_title('MAE vs Forecast Horizon', fontsize=13)
+  axes[2].set_title('R2 vs Forecast Horizon', fontsize=13)
+  fig, axes = plt.subplots(2, 2, figsize=(16, 10))
+  ax.set_title(f'{horizon}-Day Ahead Forecast\nRMSE={rmse:.4f}, R2={r2:.4f}', fontsize=12)
+  fig, axes = plt.subplots(2, 2, figsize=(16, 10))
+  ax.set_title(f'{horizon}-Day Ahead Forecast\nRMSE={rmse:.4f}, R2={r2:.4f}', fontsize=12)
+  fig, axes = plt.subplots(2, 2, figsize=(14, 10))
+  ax.set_title(f'{horizon}-Day Forecast - Error Distribution\n'
+
+--- Cell 55 ---
+  fig, axes = plt.subplots(1, 2, figsize=(14, 5))
+  axes[0].set_title('TCN-LSTM Training History - Loss', fontsize=13)
+  axes[1].set_title('TCN-LSTM Training History - MAE', fontsize=13)
+  fig, axes = plt.subplots(1, 2, figsize=(14, 5))
+  axes[0].set_title(f'TCN-LSTM: Predictions vs Actual\nR2 = {r2_test:.4f}, RMSE = {rmse_test:.4f}', fontsize=12)
+  axes[1].set_title('TCN-LSTM: Actual vs Predicted (First 200 Test Samples)', fontsize=12)
+
+--- Cell 56 ---
+  fig, axes = plt.subplots(1, 3, figsize=(18, 5))
+  ax.set_title(f'{label} Set (first {n_show} samples)')
+  fig, axes = plt.subplots(1, 3, figsize=(18, 5))
+  ax.set_title(f'{label} Set\nRMSE={np.sqrt(mean_squared_error(y_true, y_pred)):.4f}, R²={r2_score(y_true, y_pred):.4f}')
+  fig, ax = plt.subplots(figsize=(10, 6))
+  ax.set_title('TCN-LSTM Performance Metrics across Splits')
+
+--- Cell 57 ---
+  fig, axes = plt.subplots(1, 3, figsize=(15, 4))
+  axes[0].set_title('RMSE vs Forecast Horizon', fontsize=13)
+  axes[1].set_title('MAE vs Forecast Horizon', fontsize=13)
+  axes[2].set_title('R2 vs Forecast Horizon', fontsize=13)
+  fig, axes = plt.subplots(2, 3, figsize=(16, 10))
+  ax.set_title(f'{horizon}-Day Ahead Forecast\nRMSE={rmse:.4f}, R2={r2:.4f}', fontsize=12)
+  fig, axes = plt.subplots(2, 3, figsize=(16, 10))
+  ax.set_title(f'{horizon}-Day Ahead Forecast\nRMSE={rmse:.4f}, R2={r2:.4f}', fontsize=12)
+
+--- Cell 60 ---
+  fig, axes = plt.subplots(1, 3, figsize=(18, 5))
+  fig.suptitle('Wavelet Frequency‑Band Performance (Low → High)', fontsize=14, fontweight='bold')
+  axes[0].set_title('R² (higher is better)'); axes[0].set_ylabel('R²'); axes[0].legend(loc='lower right'); axes[0].grid(True, alpha=0.3)
+  axes[1].set_title('RMSE (lower is better)'); axes[1].set_ylabel('RMSE (kg/m²)'); axes[1].legend(loc='upper right'); axes[1].grid(True, alpha=0.3)
+  axes[2].set_title('MAE (lower is better)'); axes[2].set_ylabel('MAE (kg/m²)'); axes[2].legend(loc='upper right'); axes[2].grid(True, alpha=0.3)
+  plt.savefig('wavelet_ushape_all_models.png', dpi=150, bbox_inches='tight')
+  fig, ax = plt.subplots(figsize=(10, max(4, len(preds)*0.6)))
+  ax.set_title('R² Heatmap – Models × Frequency Bands', fontsize=13)
+  plt.savefig('wavelet_heatmap_all_models.png', dpi=150, bbox_inches='tight')
+
+--- Cell 65 ---
+  fig, ax = plt.subplots(figsize=(10, 4))
+  ax.set_title('GRU 30d — training history')
+
+--- Cell 66 ---
+  fig, ax = plt.subplots(figsize=(10, 4))
+  ax.set_title('LSTM 30d — training history')
+
+--- Cell 67 ---
+  fig, ax = plt.subplots(figsize=(10, 4))
+  ax.set_title('BiLSTM 30d — training history')
+
+--- Cell 68 ---
+  fig, ax = plt.subplots(figsize=(10, 4))
+  ax.set_title('CNN-LSTM 30d — training history')
+
+--- Cell 69 ---
+  fig, ax = plt.subplots(figsize=(10, 4))
+  ax.set_title('TCN-LSTM 30d — training history')
+
+--- Cell 73 ---
+  ax.set_title(title, fontsize=12, fontweight='bold', pad=8)
+  fig, ax = plt.subplots(figsize=(16, 10))
+  plt.savefig('cwt_actual.png', dpi=150, bbox_inches='tight')
+  fig, axes = plt.subplots(nrows, ncols,
+  fig.suptitle(
+  plt.savefig('cwt_all_models.png', dpi=150, bbox_inches='tight')
+  fig, axes = plt.subplots(nrows, ncols,
+  axes[i].set_title(f'{name} — Residual (near-zero)', fontsize=12)
+  fig.suptitle(
+  plt.savefig('cwt_residuals_all_models.png', dpi=150, bbox_inches='tight')
+  fig, axes = plt.subplots(1, 2, figsize=(22, 8))
+  fig.suptitle(
+  plt.savefig(f'cwt_comparison_{first_model}.png', dpi=150, bbox_inches='tight')
+
+--- Cell 74 ---
+  fig, axes = plt.subplots(1, 2, figsize=(16, 6))
+  fig.suptitle('Wavelet Frequency-Band Analysis — All Models\n'
+  ax.set_title('R² per frequency band\n(higher = better)', fontsize=12)
+  ax.set_title('RMSE per frequency band\n(lower = better)', fontsize=12)
+  plt.savefig('wavelet_ushape.png', dpi=DPI, bbox_inches='tight')
+  fig, ax = plt.subplots(figsize=(10, max(4, len(model_names)*0.7)))
+  ax.set_title('R² heatmap — models × frequency bands', fontsize=13, fontweight='bold')
+  plt.savefig('wavelet_heatmap.png', dpi=DPI, bbox_inches='tight')
+  ax.set_title(title, fontsize=11, fontweight='bold', pad=6)
+  fig, ax = plt.subplots(figsize=(16, 7))
+  plt.savefig('cwt_actual.png', dpi=DPI, bbox_inches='tight')
+  fig, axes = plt.subplots(nrows, ncols,
+  fig.suptitle('CWT power spectra — all models\n'
+  plt.savefig('cwt_all_models.png', dpi=DPI, bbox_inches='tight')
+  fig, axes = plt.subplots(nrows, ncols,
+  axes_flat[i].set_title(f'{name} — residual')
+  fig.suptitle('CWT of prediction residuals — all models\n'
+  plt.savefig('cwt_residuals.png', dpi=DPI, bbox_inches='tight')
+  fig, axes = plt.subplots(LEVEL+2, 1, figsize=(15, 2.8*(LEVEL+2)),
+  fig.suptitle(f'Wavelet band reconstruction — {target_model} vs ground truth',
+  axes[0].set_title(f'Full signal  (global R² = {r2_full:.4f})')
+  ax.set_title(f'{BAND_LABELS[b].replace(chr(10)," ")}  '
+  plt.savefig(f'wavelet_bands_{target_model}.png', dpi=DPI, bbox_inches='tight')
+  fig_dwt_ushape = go.Figure()
+  fig_dwt_heat = px.imshow(
+
+--- Cell 75 ---
+  fig, axes = plt.subplots(1, 2, figsize=(16, 6))
+  fig.suptitle('Wavelet Frequency-Band Analysis — All Models\n'
+  ax.set_title('R² per frequency band\n(higher = better)', fontsize=12)
+  ax.set_title('RMSE per frequency band\n(lower = better)', fontsize=12)
+  plt.savefig('wavelet_ushape.png', dpi=DPI, bbox_inches='tight')
+  fig, ax = plt.subplots(figsize=(10, max(4, len(model_names)*0.7)))
+  ax.set_title('R² heatmap — models × frequency bands', fontsize=13, fontweight='bold')
+  plt.savefig('wavelet_heatmap.png', dpi=DPI, bbox_inches='tight')
+  ax.set_title(title, fontsize=12, fontweight='bold', pad=8)
+  fig, ax = plt.subplots(figsize=(16, 8))
+  plt.savefig('cwt_actual.png', dpi=DPI, bbox_inches='tight')
+  fig, axes = plt.subplots(rows, cols, figsize=(18, 5*rows))
+  plt.savefig('cwt_all_models_subplots.png', dpi=DPI, bbox_inches='tight')
+  fig, axes = plt.subplots(rows, cols, figsize=(18, 5*rows))
+  plt.savefig('cwt_all_residuals_subplots.png', dpi=DPI, bbox_inches='tight')
+  fig, axes = plt.subplots(LEVEL+2, 1, figsize=(15, 2.8*(LEVEL+2)),
+  fig.suptitle(f'Wavelet Band Reconstruction — {target_model} vs Ground Truth',
+  axes[0].set_title(f'Full signal  (global R² = {r2_score(y_true, model_preds[target_model]):.4f})')
+  ax.set_title(f'{BAND_LABELS[b].replace(chr(10)," ")}  '
+  plt.savefig(f'wavelet_bands_{target_model}.png', dpi=DPI, bbox_inches='tight')
+  fig, axes = plt.subplots(2, 1, figsize=(14, 10))
+  axes[0].set_title(f'{best_model} — Full Time Series (R²={r2_score(y_true, best_pred):.4f})')
+  axes[1].set_title(f'Zoom (first {n_zoom} samples)')
+  plt.savefig(f'{best_model}_timeseries_comparison.png', dpi=DPI, bbox_inches='tight')
+  fig, ax = plt.subplots(figsize=(8, 8))
+  ax.set_title(f'{best_model} — Scatter plot (R²={r2_score(y_true, best_pred):.4f})')
+  plt.savefig(f'{best_model}_scatter.png', dpi=DPI, bbox_inches='tight')
+  fig, ax = plt.subplots(figsize=(8, 5))
+  ax.set_title(f'{best_model} — Residual distribution\nμ={residuals.mean():.4f}, σ={residuals.std():.4f}')
+  plt.savefig(f'{best_model}_residuals.png', dpi=DPI, bbox_inches='tight')
+  fig_best_ts = go.Figure()
+  fig_best_scatter = px.scatter(
+
+
+=== PAIRED_MODEL.IPYNB PLOT CELLS (3) ===
+
+--- Cell 2 ---
+  fig, axes = plt.subplots(1, 2, figsize=(14, 5))
+  axes[0].set_title('Soil Moisture Distribution', fontsize=14)
+  axes[1].set_title('Soil Moisture Boxplot', fontsize=14)
+  plt.figure(figsize=(12, 6))
+  plt.title('Feature Correlations with Soil Moisture', fontsize=14)
+  fig_corr_bar = px.bar(
+  plt.figure(figsize=(14, 12))
+  plt.title('Feature Correlation Matrix (Full Symmetric - Constants Excluded)', fontsize=16)
+  fig_heatmap = px.imshow(
+
+--- Cell 8 ---
+  plt.figure(figsize=(12, 10))
+  plt.title(f'Correlation Matrix - Final Feature Set (Full Symmetric)\n({len(corr_matrix.columns)-1} Features + Target)', fontsize=14, pad=15)
+  fig_corr_final = px.imshow(
+  plt.figure(figsize=(10, 6))
+  plt.title('Feature Correlations with Target (Soil Moisture)', fontsize=14, pad=20)
+  fig_target_bar = px.bar(
+
+--- Cell 15 ---
+  fig, axes = plt.subplots(1, 3, figsize=(20, 6))
+  ax.set_title(f'{metric} by Feature Group', fontsize=14)
+  fig, axes = plt.subplots(1, 3, figsize=(20, 6))
+  ax.set_title(f'{title} vs Number of Features', fontsize=14)
+  plt.figure(figsize=(10, 6))
+  plt.title('R² Heatmap: Feature Groups vs Models')
+  plt.figure(figsize=(10, 6))
+  plt.title('RMSE Heatmap: Feature Groups vs Models (lower is better)')
+  fig, axes = plt.subplots(1, 3, figsize=(18, 6))
+  ax.set_title(f'{metric} Distribution Across All Feature Groups', fontsize=14)
+  plt.figure(figsize=(10, 6))
+  fig, ax1 = plt.subplots(figsize=(12, 6))
+  ax1.set_title('Best Model Performance per Feature Group')
+  fig_b_r2 = px.bar(
+  fig_b_rmse = px.bar(
+  fig_lines = px.line(
+  fig_p_r2 = px.imshow(
+  fig_paired_r2 = px.bar(
+  fig_paired_rmse = px.bar(
+  fig_paired_heat = px.imshow(

@@ -1,0 +1,112 @@
+[
+  {
+    "id": "01_soil_moisture_distribution",
+    "title": "Soil Moisture Distribution & Boxplot",
+    "category": "EDA",
+    "description": "",
+    "png_file": "01_soil_moisture_distribution.png",
+    "html_file": "01_soil_moisture_distribution.html",
+    "png_path": "paired_model_outputs\\01_soil_moisture_distribution.png",
+    "html_path": "paired_model_outputs\\01_soil_moisture_distribution.html"
+  },
+  {
+    "id": "02_feature_correlations",
+    "title": "Feature Correlations with Soil Moisture",
+    "category": "EDA",
+    "description": "",
+    "png_file": "02_feature_correlations.png",
+    "html_file": "02_feature_correlations.html",
+    "png_path": "paired_model_outputs\\02_feature_correlations.png",
+    "html_path": "paired_model_outputs\\02_feature_correlations.html"
+  },
+  {
+    "id": "03_feature_correlation_matrix",
+    "title": "Feature Correlation Matrix",
+    "category": "EDA",
+    "description": "",
+    "png_file": "03_feature_correlation_matrix.png",
+    "html_file": "03_feature_correlation_matrix.html",
+    "png_path": "paired_model_outputs\\03_feature_correlation_matrix.png",
+    "html_path": "paired_model_outputs\\03_feature_correlation_matrix.html"
+  },
+  {
+    "id": "04_final_feature_correlation_matrix",
+    "title": "Final Feature Set Correlation Matrix",
+    "category": "Feature Selection",
+    "description": "",
+    "png_file": "04_final_feature_correlation_matrix.png",
+    "html_file": "04_final_feature_correlation_matrix.html",
+    "png_path": "paired_model_outputs\\04_final_feature_correlation_matrix.png",
+    "html_path": "paired_model_outputs\\04_final_feature_correlation_matrix.html"
+  },
+  {
+    "id": "05_final_feature_correlations_target",
+    "title": "Final Feature Correlations with Target",
+    "category": "Feature Selection",
+    "description": "",
+    "png_file": "05_final_feature_correlations_target.png",
+    "html_file": "05_final_feature_correlations_target.html",
+    "png_path": "paired_model_outputs\\05_final_feature_correlations_target.png",
+    "html_path": "paired_model_outputs\\05_final_feature_correlations_target.html"
+  },
+  {
+    "id": "06_baseline_metric_by_feature_group",
+    "title": "Performance Metrics by Feature Group",
+    "category": "Baseline Models",
+    "description": "",
+    "png_file": "06_baseline_metric_by_feature_group.png",
+    "html_file": "06_baseline_metric_by_feature_group.html",
+    "png_path": "paired_model_outputs\\06_baseline_metric_by_feature_group.png",
+    "html_path": "paired_model_outputs\\06_baseline_metric_by_feature_group.html"
+  },
+  {
+    "id": "07_baseline_metric_vs_num_features",
+    "title": "Model Metrics vs Number of Features",
+    "category": "Baseline Models",
+    "description": "",
+    "png_file": "07_baseline_metric_vs_num_features.png",
+    "html_file": "07_baseline_metric_vs_num_features.html",
+    "png_path": "paired_model_outputs\\07_baseline_metric_vs_num_features.png",
+    "html_path": "paired_model_outputs\\07_baseline_metric_vs_num_features.html"
+  },
+  {
+    "id": "08_baseline_r2_heatmap",
+    "title": "R\u00b2 Heatmap: Feature Groups vs Models",
+    "category": "Baseline Models",
+    "description": "",
+    "png_file": "08_baseline_r2_heatmap.png",
+    "html_file": "08_baseline_r2_heatmap.html",
+    "png_path": "paired_model_outputs\\08_baseline_r2_heatmap.png",
+    "html_path": "paired_model_outputs\\08_baseline_r2_heatmap.html"
+  },
+  {
+    "id": "09_baseline_rmse_heatmap",
+    "title": "RMSE Heatmap: Feature Groups vs Models",
+    "category": "Baseline Models",
+    "description": "",
+    "png_file": "09_baseline_rmse_heatmap.png",
+    "html_file": "09_baseline_rmse_heatmap.html",
+    "png_path": "paired_model_outputs\\09_baseline_rmse_heatmap.png",
+    "html_path": "paired_model_outputs\\09_baseline_rmse_heatmap.html"
+  },
+  {
+    "id": "10_baseline_metric_distribution_boxplots",
+    "title": "Metric Distributions Across All Feature Groups",
+    "category": "Baseline Models",
+    "description": "",
+    "png_file": "10_baseline_metric_distribution_boxplots.png",
+    "html_file": "10_baseline_metric_distribution_boxplots.html",
+    "png_path": "paired_model_outputs\\10_baseline_metric_distribution_boxplots.png",
+    "html_path": "paired_model_outputs\\10_baseline_metric_distribution_boxplots.html"
+  },
+  {
+    "id": "11_baseline_best_model_performance",
+    "title": "Best Model Performance per Feature Group",
+    "category": "Baseline Models",
+    "description": "",
+    "png_file": "11_baseline_best_model_performance.png",
+    "html_file": "11_baseline_best_model_performance.html",
+    "png_path": "paired_model_outputs\\11_baseline_best_model_performance.png",
+    "html_path": "paired_model_outputs\\11_baseline_best_model_performance.html"
+  }
+]

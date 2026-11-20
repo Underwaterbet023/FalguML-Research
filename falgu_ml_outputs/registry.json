@@ -1,0 +1,792 @@
+[
+  {
+    "id": "01_soil_moisture_distribution",
+    "title": "Distribution Analysis (Histograms & Boxplot)",
+    "category": "Exploratory Data Analysis",
+    "description": "Empirical probability distribution, kernel density estimate, and boxplot showing interquartile range and skewness of observed soil moisture.",
+    "png_file": "01_soil_moisture_distribution.png",
+    "html_file": "01_soil_moisture_distribution.html",
+    "png_path": "falgu_ml_outputs\\01_soil_moisture_distribution.png",
+    "html_path": "falgu_ml_outputs\\01_soil_moisture_distribution.html"
+  },
+  {
+    "id": "02_feature_correlations",
+    "title": "Feature Correlations with Soil Moisture",
+    "category": "Exploratory Data Analysis",
+    "description": "Pearson correlation coefficients ranking all hydro-meteorological drivers against target soil moisture with positive/negative divergence.",
+    "png_file": "02_feature_correlations.png",
+    "html_file": "02_feature_correlations.html",
+    "png_path": "falgu_ml_outputs\\02_feature_correlations.png",
+    "html_path": "falgu_ml_outputs\\02_feature_correlations.html"
+  },
+  {
+    "id": "03_feature_correlation_matrix",
+    "title": "Feature Correlation Matrix (Full Symmetric)",
+    "category": "Exploratory Data Analysis",
+    "description": "Full pairwise Pearson correlation matrix among raw climate, radiation, temperature, and runoff variables.",
+    "png_file": "03_feature_correlation_matrix.png",
+    "html_file": "03_feature_correlation_matrix.html",
+    "png_path": "falgu_ml_outputs\\03_feature_correlation_matrix.png",
+    "html_path": "falgu_ml_outputs\\03_feature_correlation_matrix.html"
+  },
+  {
+    "id": "04_final_feature_correlation_matrix",
+    "title": "Final Feature Set Correlation Matrix",
+    "category": "Feature Selection",
+    "description": "Multi-collinearity diagnosis heatmap across the optimized subset of predictors selected for machine learning training.",
+    "png_file": "04_final_feature_correlation_matrix.png",
+    "html_file": "04_final_feature_correlation_matrix.html",
+    "png_path": "falgu_ml_outputs\\04_final_feature_correlation_matrix.png",
+    "html_path": "falgu_ml_outputs\\04_final_feature_correlation_matrix.html"
+  },
+  {
+    "id": "05_final_feature_correlations_target",
+    "title": "Final Feature Correlations with Target",
+    "category": "Feature Selection",
+    "description": "Target correlation bar chart of the finalized feature subset highlighting top positive drivers and inverse climatic controls.",
+    "png_file": "05_final_feature_correlations_target.png",
+    "html_file": "05_final_feature_correlations_target.html",
+    "png_path": "falgu_ml_outputs\\05_final_feature_correlations_target.png",
+    "html_path": "falgu_ml_outputs\\05_final_feature_correlations_target.html"
+  },
+  {
+    "id": "06_baseline_test_metrics",
+    "title": "Baseline Models: Test Performance Metrics",
+    "category": "Machine Learning Models",
+    "description": "Comparative evaluation of Test RMSE, MAE, and R² across Ridge, Random Forest, XGBoost, LightGBM, and CatBoost algorithms.",
+    "png_file": "06_baseline_test_metrics.png",
+    "html_file": "06_baseline_test_metrics.html",
+    "png_path": "falgu_ml_outputs\\06_baseline_test_metrics.png",
+    "html_path": "falgu_ml_outputs\\06_baseline_test_metrics.html"
+  },
+  {
+    "id": "07_baseline_overfitting_diagnosis",
+    "title": "Baseline Models: Overfitting Diagnosis",
+    "category": "Machine Learning Models",
+    "description": "Train vs. Test R² evaluation revealing generalization gaps and bias-variance trade-offs across baseline regressors.",
+    "png_file": "07_baseline_overfitting_diagnosis.png",
+    "html_file": "07_baseline_overfitting_diagnosis.html",
+    "png_path": "falgu_ml_outputs\\07_baseline_overfitting_diagnosis.png",
+    "html_path": "falgu_ml_outputs\\07_baseline_overfitting_diagnosis.html"
+  },
+  {
+    "id": "08_baseline_predictions_timeseries",
+    "title": "Baseline Models: Test Predictions Timeseries",
+    "category": "Machine Learning Models",
+    "description": "Continuous temporal hydrographs comparing predictions from all baseline machine learning models against observed ground truth.",
+    "png_file": "08_baseline_predictions_timeseries.png",
+    "html_file": "08_baseline_predictions_timeseries.html",
+    "png_path": "falgu_ml_outputs\\08_baseline_predictions_timeseries.png",
+    "html_path": "falgu_ml_outputs\\08_baseline_predictions_timeseries.html"
+  },
+  {
+    "id": "09_baseline_residual_distributions",
+    "title": "Baseline Models: Residual Distributions",
+    "category": "Machine Learning Models",
+    "description": "Distribution histograms, mean bias, and standard deviations of prediction errors for all baseline algorithms.",
+    "png_file": "09_baseline_residual_distributions.png",
+    "html_file": "09_baseline_residual_distributions.html",
+    "png_path": "falgu_ml_outputs\\09_baseline_residual_distributions.png",
+    "html_path": "falgu_ml_outputs\\09_baseline_residual_distributions.html"
+  },
+  {
+    "id": "10_seasonal_r2_all_models",
+    "title": "Seasonal R² Evaluation Across Models",
+    "category": "Seasonal Forecasting",
+    "description": "Model predictive accuracy (R²) partitioned across Monsoon, Post-Monsoon, Winter, and Pre-Monsoon hydrological regimes.",
+    "png_file": "10_seasonal_r2_all_models.png",
+    "html_file": "10_seasonal_r2_all_models.html",
+    "png_path": "falgu_ml_outputs\\10_seasonal_r2_all_models.png",
+    "html_path": "falgu_ml_outputs\\10_seasonal_r2_all_models.html"
+  },
+  {
+    "id": "11_seasonal_rmse_all_models",
+    "title": "Seasonal RMSE Evaluation Across Models",
+    "category": "Seasonal Forecasting",
+    "description": "Root Mean Squared Error (RMSE) performance stratified by hydrological seasons for all evaluated algorithms.",
+    "png_file": "11_seasonal_rmse_all_models.png",
+    "html_file": "11_seasonal_rmse_all_models.html",
+    "png_path": "falgu_ml_outputs\\11_seasonal_rmse_all_models.png",
+    "html_path": "falgu_ml_outputs\\11_seasonal_rmse_all_models.html"
+  },
+  {
+    "id": "12_gru_training_history",
+    "title": "GRU Network: Training & Validation History",
+    "category": "Deep Learning Models",
+    "description": "Convergence curves of training vs validation Mean Squared Error (MSE) and Mean Absolute Error (MAE) across 100 epochs.",
+    "png_file": "12_gru_training_history.png",
+    "html_file": "12_gru_training_history.html",
+    "png_path": "falgu_ml_outputs\\12_gru_training_history.png",
+    "html_path": "falgu_ml_outputs\\12_gru_training_history.html"
+  },
+  {
+    "id": "13_gru_predictions_timeseries",
+    "title": "GRU Network: Hydrograph Predictions Across Splits",
+    "category": "Deep Learning Models",
+    "description": "Observed vs. GRU-predicted soil moisture continuous trajectories across Train, Validation, and Test partitions.",
+    "png_file": "13_gru_predictions_timeseries.png",
+    "html_file": "13_gru_predictions_timeseries.html",
+    "png_path": "falgu_ml_outputs\\13_gru_predictions_timeseries.png",
+    "html_path": "falgu_ml_outputs\\13_gru_predictions_timeseries.html"
+  },
+  {
+    "id": "14_gru_scatter_actual_vs_pred",
+    "title": "GRU Network: Scatter Actual vs Predicted",
+    "category": "Deep Learning Models",
+    "description": "Goodness-of-fit 1:1 parity scatter plots with linear regression fit, R², and RMSE across all dataset splits.",
+    "png_file": "14_gru_scatter_actual_vs_pred.png",
+    "html_file": "14_gru_scatter_actual_vs_pred.html",
+    "png_path": "falgu_ml_outputs\\14_gru_scatter_actual_vs_pred.png",
+    "html_path": "falgu_ml_outputs\\14_gru_scatter_actual_vs_pred.html"
+  },
+  {
+    "id": "15_gru_performance_metrics",
+    "title": "GRU Network: Split-Wise Performance Metrics",
+    "category": "Deep Learning Models",
+    "description": "Summary bar charts comparing RMSE, MAE, and R² scores on Train, Validation, and unseen Test partitions.",
+    "png_file": "15_gru_performance_metrics.png",
+    "html_file": "15_gru_performance_metrics.html",
+    "png_path": "falgu_ml_outputs\\15_gru_performance_metrics.png",
+    "html_path": "falgu_ml_outputs\\15_gru_performance_metrics.html"
+  },
+  {
+    "id": "16_gru_multihorizon_metrics",
+    "title": "GRU Network: Multi-Horizon Skill Degradation",
+    "category": "Multi-Horizon Forecasting",
+    "description": "Quantification of forecast accuracy degradation (RMSE, MAE, R²) from 1-day to 7-day ahead lead times.",
+    "png_file": "16_gru_multihorizon_metrics.png",
+    "html_file": "16_gru_multihorizon_metrics.html",
+    "png_path": "falgu_ml_outputs\\16_gru_multihorizon_metrics.png",
+    "html_path": "falgu_ml_outputs\\16_gru_multihorizon_metrics.html"
+  },
+  {
+    "id": "17_lstm_training_history",
+    "title": "LSTM Network: Training & Validation History",
+    "category": "Deep Learning Models",
+    "description": "Loss and MAE convergence curves for standard Long Short-Term Memory recurrent neural network.",
+    "png_file": "17_lstm_training_history.png",
+    "html_file": "17_lstm_training_history.html",
+    "png_path": "falgu_ml_outputs\\17_lstm_training_history.png",
+    "html_path": "falgu_ml_outputs\\17_lstm_training_history.html"
+  },
+  {
+    "id": "18_lstm_predictions_timeseries",
+    "title": "LSTM Network: Predictions Across Splits",
+    "category": "Deep Learning Models",
+    "description": "Temporal sequence prediction hydrographs showing LSTM simulated vs observed soil moisture across all splits.",
+    "png_file": "18_lstm_predictions_timeseries.png",
+    "html_file": "18_lstm_predictions_timeseries.html",
+    "png_path": "falgu_ml_outputs\\18_lstm_predictions_timeseries.png",
+    "html_path": "falgu_ml_outputs\\18_lstm_predictions_timeseries.html"
+  },
+  {
+    "id": "19_lstm_scatter_actual_vs_pred",
+    "title": "LSTM Network: Scatter Actual vs Predicted",
+    "category": "Deep Learning Models",
+    "description": "Parity regression scatter plots and statistical metrics for Train, Validation, and Test data.",
+    "png_file": "19_lstm_scatter_actual_vs_pred.png",
+    "html_file": "19_lstm_scatter_actual_vs_pred.html",
+    "png_path": "falgu_ml_outputs\\19_lstm_scatter_actual_vs_pred.png",
+    "html_path": "falgu_ml_outputs\\19_lstm_scatter_actual_vs_pred.html"
+  },
+  {
+    "id": "20_lstm_performance_metrics",
+    "title": "LSTM Network: Benchmark Performance Metrics",
+    "category": "Deep Learning Models",
+    "description": "Summary of predictive skill metrics (RMSE, MAE, R²) across data partitions for standard LSTM architecture.",
+    "png_file": "20_lstm_performance_metrics.png",
+    "html_file": "20_lstm_performance_metrics.html",
+    "png_path": "falgu_ml_outputs\\20_lstm_performance_metrics.png",
+    "html_path": "falgu_ml_outputs\\20_lstm_performance_metrics.html"
+  },
+  {
+    "id": "21_multihorizon_lstm_training",
+    "title": "Multi-Horizon LSTM: Training Loss Curve",
+    "category": "Multi-Horizon Forecasting",
+    "description": "Multi-output loss optimization trajectory across combined lead-time horizons.",
+    "png_file": "21_multihorizon_lstm_training.png",
+    "html_file": "21_multihorizon_lstm_training.html",
+    "png_path": "falgu_ml_outputs\\21_multihorizon_lstm_training.png",
+    "html_path": "falgu_ml_outputs\\21_multihorizon_lstm_training.html"
+  },
+  {
+    "id": "22_multihorizon_lstm_forecasts",
+    "title": "Multi-Horizon LSTM: Forecast Hydrographs",
+    "category": "Multi-Horizon Forecasting",
+    "description": "Multi-step ahead predictions comparing observed vs LSTM forecasts at 1-day, 3-day, 5-day, and 7-day horizons.",
+    "png_file": "22_multihorizon_lstm_forecasts.png",
+    "html_file": "22_multihorizon_lstm_forecasts.html",
+    "png_path": "falgu_ml_outputs\\22_multihorizon_lstm_forecasts.png",
+    "html_path": "falgu_ml_outputs\\22_multihorizon_lstm_forecasts.html"
+  },
+  {
+    "id": "23_bilstm_training_history",
+    "title": "BiLSTM Network: Training & Validation History",
+    "category": "Deep Learning Models",
+    "description": "Training and validation loss progression over epochs for Bidirectional Long Short-Term Memory.",
+    "png_file": "23_bilstm_training_history.png",
+    "html_file": "23_bilstm_training_history.html",
+    "png_path": "falgu_ml_outputs\\23_bilstm_training_history.png",
+    "html_path": "falgu_ml_outputs\\23_bilstm_training_history.html"
+  },
+  {
+    "id": "24_bilstm_predictions_timeseries",
+    "title": "BiLSTM Network: Hydrograph Predictions",
+    "category": "Deep Learning Models",
+    "description": "Bidirectional LSTM predictions tracking dynamic wetting and drying cycles across Train, Val, and Test splits.",
+    "png_file": "24_bilstm_predictions_timeseries.png",
+    "html_file": "24_bilstm_predictions_timeseries.html",
+    "png_path": "falgu_ml_outputs\\24_bilstm_predictions_timeseries.png",
+    "html_path": "falgu_ml_outputs\\24_bilstm_predictions_timeseries.html"
+  },
+  {
+    "id": "25_bilstm_scatter_actual_vs_pred",
+    "title": "BiLSTM Network: Scatter Actual vs Predicted",
+    "category": "Deep Learning Models",
+    "description": "Parity analysis showing high agreement between observed values and Bidirectional LSTM predictions.",
+    "png_file": "25_bilstm_scatter_actual_vs_pred.png",
+    "html_file": "25_bilstm_scatter_actual_vs_pred.html",
+    "png_path": "falgu_ml_outputs\\25_bilstm_scatter_actual_vs_pred.png",
+    "html_path": "falgu_ml_outputs\\25_bilstm_scatter_actual_vs_pred.html"
+  },
+  {
+    "id": "26_bilstm_performance_metrics",
+    "title": "BiLSTM Network: Performance Metrics Summary",
+    "category": "Deep Learning Models",
+    "description": "Partition-wise statistical evaluation (RMSE, MAE, R²) for the Bidirectional LSTM model.",
+    "png_file": "26_bilstm_performance_metrics.png",
+    "html_file": "26_bilstm_performance_metrics.html",
+    "png_path": "falgu_ml_outputs\\26_bilstm_performance_metrics.png",
+    "html_path": "falgu_ml_outputs\\26_bilstm_performance_metrics.html"
+  },
+  {
+    "id": "27_multihorizon_bilstm_training",
+    "title": "Multi-Horizon BiLSTM: Training Loss Curve",
+    "category": "Multi-Horizon Forecasting",
+    "description": "Loss optimization history across epochs for multi-output Bidirectional LSTM sequence modeling.",
+    "png_file": "27_multihorizon_bilstm_training.png",
+    "html_file": "27_multihorizon_bilstm_training.html",
+    "png_path": "falgu_ml_outputs\\27_multihorizon_bilstm_training.png",
+    "html_path": "falgu_ml_outputs\\27_multihorizon_bilstm_training.html"
+  },
+  {
+    "id": "28_multihorizon_bilstm_forecasts",
+    "title": "Multi-Horizon BiLSTM: Forecast Hydrographs",
+    "category": "Multi-Horizon Forecasting",
+    "description": "Multi-horizon forecast evaluation hydrographs across 1-day, 3-day, 5-day, and 7-day ahead horizons.",
+    "png_file": "28_multihorizon_bilstm_forecasts.png",
+    "html_file": "28_multihorizon_bilstm_forecasts.html",
+    "png_path": "falgu_ml_outputs\\28_multihorizon_bilstm_forecasts.png",
+    "html_path": "falgu_ml_outputs\\28_multihorizon_bilstm_forecasts.html"
+  },
+  {
+    "id": "29_esn_day_ahead_overview",
+    "title": "Echo State Network (ESN): Day-Ahead Overview",
+    "category": "Deep Learning Models",
+    "description": "Day-ahead reservoir computing simulation overview and residual tracking against ground truth.",
+    "png_file": "29_esn_day_ahead_overview.png",
+    "html_file": "29_esn_day_ahead_overview.html",
+    "png_path": "falgu_ml_outputs\\29_esn_day_ahead_overview.png",
+    "html_path": "falgu_ml_outputs\\29_esn_day_ahead_overview.html"
+  },
+  {
+    "id": "30_esn_optuna_tuning",
+    "title": "Echo State Network: Optuna Bayesian Optimization",
+    "category": "Deep Learning Models",
+    "description": "Hyperparameter optimization history and objective values across reservoir size, spectral radius, and leaking rate.",
+    "png_file": "30_esn_optuna_tuning.png",
+    "html_file": "30_esn_optuna_tuning.html",
+    "png_path": "falgu_ml_outputs\\30_esn_optuna_tuning.png",
+    "html_path": "falgu_ml_outputs\\30_esn_optuna_tuning.html"
+  },
+  {
+    "id": "31_esn_optimized_predictions",
+    "title": "Optimized ESN: Predictions vs Observed",
+    "category": "Deep Learning Models",
+    "description": "Comparison of optimized reservoir computing predictions against observed soil moisture.",
+    "png_file": "31_esn_optimized_predictions.png",
+    "html_file": "31_esn_optimized_predictions.html",
+    "png_path": "falgu_ml_outputs\\31_esn_optimized_predictions.png",
+    "html_path": "falgu_ml_outputs\\31_esn_optimized_predictions.html"
+  },
+  {
+    "id": "32_esn_metric_comparison",
+    "title": "ESN Model: Default vs. Optimized Metric Comparison",
+    "category": "Deep Learning Models",
+    "description": "Quantification of performance improvement (R², RMSE, MAE) achieved via Bayesian hyperparameter tuning.",
+    "png_file": "32_esn_metric_comparison.png",
+    "html_file": "32_esn_metric_comparison.html",
+    "png_path": "falgu_ml_outputs\\32_esn_metric_comparison.png",
+    "html_path": "falgu_ml_outputs\\32_esn_metric_comparison.html"
+  },
+  {
+    "id": "33_esn_scatter_comparison",
+    "title": "ESN Model: Scatter Parity Comparison",
+    "category": "Deep Learning Models",
+    "description": "Scatter plots comparing actual vs predicted soil moisture between baseline and optimized ESN architectures.",
+    "png_file": "33_esn_scatter_comparison.png",
+    "html_file": "33_esn_scatter_comparison.html",
+    "png_path": "falgu_ml_outputs\\33_esn_scatter_comparison.png",
+    "html_path": "falgu_ml_outputs\\33_esn_scatter_comparison.html"
+  },
+  {
+    "id": "34_esn_timeseries_comparison",
+    "title": "ESN Model: Timeseries Overlay Comparison",
+    "category": "Deep Learning Models",
+    "description": "Temporal comparison illustrating peak capture and dry-season simulation between default and optimized ESN.",
+    "png_file": "34_esn_timeseries_comparison.png",
+    "html_file": "34_esn_timeseries_comparison.html",
+    "png_path": "falgu_ml_outputs\\34_esn_timeseries_comparison.png",
+    "html_path": "falgu_ml_outputs\\34_esn_timeseries_comparison.html"
+  },
+  {
+    "id": "35_esn_overlay_comparison",
+    "title": "ESN Model: Multi-Model Overlay Hydrograph",
+    "category": "Deep Learning Models",
+    "description": "Comprehensive hydrograph overlay displaying observed data, baseline ESN, and tuned ESN simulations.",
+    "png_file": "35_esn_overlay_comparison.png",
+    "html_file": "35_esn_overlay_comparison.html",
+    "png_path": "falgu_ml_outputs\\35_esn_overlay_comparison.png",
+    "html_path": "falgu_ml_outputs\\35_esn_overlay_comparison.html"
+  },
+  {
+    "id": "36_esn_multiday_metrics",
+    "title": "ESN Model: Multi-Day Metric Degradation",
+    "category": "Multi-Horizon Forecasting",
+    "description": "Predictive skill degradation across multi-day horizons (1d, 3d, 5d, 7d) in reservoir computing.",
+    "png_file": "36_esn_multiday_metrics.png",
+    "html_file": "36_esn_multiday_metrics.html",
+    "png_path": "falgu_ml_outputs\\36_esn_multiday_metrics.png",
+    "html_path": "falgu_ml_outputs\\36_esn_multiday_metrics.html"
+  },
+  {
+    "id": "37_esn_multiday_timeseries",
+    "title": "ESN Model: Multi-Day Forecast Timeseries",
+    "category": "Multi-Horizon Forecasting",
+    "description": "Multi-lead timeseries hydrographs demonstrating ESN forecast trajectories across 1-day to 7-day horizons.",
+    "png_file": "37_esn_multiday_timeseries.png",
+    "html_file": "37_esn_multiday_timeseries.html",
+    "png_path": "falgu_ml_outputs\\37_esn_multiday_timeseries.png",
+    "html_path": "falgu_ml_outputs\\37_esn_multiday_timeseries.html"
+  },
+  {
+    "id": "38_esn_multiday_scatter",
+    "title": "ESN Model: Multi-Day Forecast Scatter Plots",
+    "category": "Multi-Horizon Forecasting",
+    "description": "Correlation scatter validation across multi-day forecasting horizons with 1:1 equality reference lines.",
+    "png_file": "38_esn_multiday_scatter.png",
+    "html_file": "38_esn_multiday_scatter.html",
+    "png_path": "falgu_ml_outputs\\38_esn_multiday_scatter.png",
+    "html_path": "falgu_ml_outputs\\38_esn_multiday_scatter.html"
+  },
+  {
+    "id": "39_esn_lag_combinations_r2",
+    "title": "ESN Model: Lag Combinations Sensitivity (R²)",
+    "category": "Deep Learning Models",
+    "description": "Sensitivity analysis of reservoir prediction accuracy to varying input antecedent lag configurations.",
+    "png_file": "39_esn_lag_combinations_r2.png",
+    "html_file": "39_esn_lag_combinations_r2.html",
+    "png_path": "falgu_ml_outputs\\39_esn_lag_combinations_r2.png",
+    "html_path": "falgu_ml_outputs\\39_esn_lag_combinations_r2.html"
+  },
+  {
+    "id": "40_pinn_training_diagnostics",
+    "title": "PINN: Physics-Guided Training Diagnostics",
+    "category": "Physics-Guided Models",
+    "description": "Loss tracking partitioned into Data Loss, Physical Mass Balance Loss, and Total Regularized Loss.",
+    "png_file": "40_pinn_training_diagnostics.png",
+    "html_file": "40_pinn_training_diagnostics.html",
+    "png_path": "falgu_ml_outputs\\40_pinn_training_diagnostics.png",
+    "html_path": "falgu_ml_outputs\\40_pinn_training_diagnostics.html"
+  },
+  {
+    "id": "41_pinn_predictions_timeseries",
+    "title": "PINN: Physics-Informed Predictions Across Splits",
+    "category": "Physics-Guided Models",
+    "description": "Physical mass-balance constrained soil moisture continuous hydrographs across Train, Val, and Test sets.",
+    "png_file": "41_pinn_predictions_timeseries.png",
+    "html_file": "41_pinn_predictions_timeseries.html",
+    "png_path": "falgu_ml_outputs\\41_pinn_predictions_timeseries.png",
+    "html_path": "falgu_ml_outputs\\41_pinn_predictions_timeseries.html"
+  },
+  {
+    "id": "42_pinn_scatter_actual_vs_pred",
+    "title": "PINN: Scatter Actual vs Predicted",
+    "category": "Physics-Guided Models",
+    "description": "Parity scatter plots demonstrating robust agreement while honoring hydrological water balance constraints.",
+    "png_file": "42_pinn_scatter_actual_vs_pred.png",
+    "html_file": "42_pinn_scatter_actual_vs_pred.html",
+    "png_path": "falgu_ml_outputs\\42_pinn_scatter_actual_vs_pred.png",
+    "html_path": "falgu_ml_outputs\\42_pinn_scatter_actual_vs_pred.html"
+  },
+  {
+    "id": "43_pinn_performance_metrics",
+    "title": "PINN: Split-Wise Performance Metrics",
+    "category": "Physics-Guided Models",
+    "description": "Benchmark statistical evaluation (RMSE, MAE, R²) of the Physics-Informed Neural Network.",
+    "png_file": "43_pinn_performance_metrics.png",
+    "html_file": "43_pinn_performance_metrics.html",
+    "png_path": "falgu_ml_outputs\\43_pinn_performance_metrics.png",
+    "html_path": "falgu_ml_outputs\\43_pinn_performance_metrics.html"
+  },
+  {
+    "id": "44_pinn_water_balance_diagnostics",
+    "title": "PINN: Water Balance & Physical Mass Conservation",
+    "category": "Physics-Guided Models",
+    "description": "Hydrological diagnostic curves verifying conservation of mass: Precipitation, Evapotranspiration, and Runoff balance.",
+    "png_file": "44_pinn_water_balance_diagnostics.png",
+    "html_file": "44_pinn_water_balance_diagnostics.html",
+    "png_path": "falgu_ml_outputs\\44_pinn_water_balance_diagnostics.png",
+    "html_path": "falgu_ml_outputs\\44_pinn_water_balance_diagnostics.html"
+  },
+  {
+    "id": "45_pinn_multihorizon_metrics",
+    "title": "PINN: Multi-Horizon Skill Degradation",
+    "category": "Multi-Horizon Forecasting",
+    "description": "Skill degradation curves of physics-informed forecasting across 1-day, 3-day, 5-day, and 7-day lead times.",
+    "png_file": "45_pinn_multihorizon_metrics.png",
+    "html_file": "45_pinn_multihorizon_metrics.html",
+    "png_path": "falgu_ml_outputs\\45_pinn_multihorizon_metrics.png",
+    "html_path": "falgu_ml_outputs\\45_pinn_multihorizon_metrics.html"
+  },
+  {
+    "id": "46_pinn_multihorizon_forecasts",
+    "title": "PINN: Multi-Horizon Forecast Hydrographs",
+    "category": "Multi-Horizon Forecasting",
+    "description": "Multi-lead time forecasts under physical conservation constraints across 1d, 3d, 5d, and 7d horizons.",
+    "png_file": "46_pinn_multihorizon_forecasts.png",
+    "html_file": "46_pinn_multihorizon_forecasts.html",
+    "png_path": "falgu_ml_outputs\\46_pinn_multihorizon_forecasts.png",
+    "html_path": "falgu_ml_outputs\\46_pinn_multihorizon_forecasts.html"
+  },
+  {
+    "id": "47_cnn_lstm_training_history",
+    "title": "CNN-LSTM Hybrid: Training & Validation History",
+    "category": "Hybrid Models",
+    "description": "Loss and MAE convergence curves for hybrid 1D-Convolutional + Long Short-Term Memory architecture.",
+    "png_file": "47_cnn_lstm_training_history.png",
+    "html_file": "47_cnn_lstm_training_history.html",
+    "png_path": "falgu_ml_outputs\\47_cnn_lstm_training_history.png",
+    "html_path": "falgu_ml_outputs\\47_cnn_lstm_training_history.html"
+  },
+  {
+    "id": "48_cnn_lstm_predictions_vs_actual",
+    "title": "CNN-LSTM Hybrid: Predictions vs Actual Hydrograph",
+    "category": "Hybrid Models",
+    "description": "Spatial-temporal feature extraction hydrograph tracking observed soil moisture fluctuations.",
+    "png_file": "48_cnn_lstm_predictions_vs_actual.png",
+    "html_file": "48_cnn_lstm_predictions_vs_actual.html",
+    "png_path": "falgu_ml_outputs\\48_cnn_lstm_predictions_vs_actual.png",
+    "html_path": "falgu_ml_outputs\\48_cnn_lstm_predictions_vs_actual.html"
+  },
+  {
+    "id": "49_cnn_lstm_predictions_timeseries",
+    "title": "CNN-LSTM Hybrid: Split-Wise Predictions Timeseries",
+    "category": "Hybrid Models",
+    "description": "Continuous simulation hydrographs across Train, Validation, and Test partitions.",
+    "png_file": "49_cnn_lstm_predictions_timeseries.png",
+    "html_file": "49_cnn_lstm_predictions_timeseries.html",
+    "png_path": "falgu_ml_outputs\\49_cnn_lstm_predictions_timeseries.png",
+    "html_path": "falgu_ml_outputs\\49_cnn_lstm_predictions_timeseries.html"
+  },
+  {
+    "id": "50_cnn_lstm_scatter_actual_vs_pred",
+    "title": "CNN-LSTM Hybrid: Scatter Actual vs Predicted",
+    "category": "Hybrid Models",
+    "description": "Goodness-of-fit scatter parity plots across all data splits with 1:1 line and statistical scores.",
+    "png_file": "50_cnn_lstm_scatter_actual_vs_pred.png",
+    "html_file": "50_cnn_lstm_scatter_actual_vs_pred.html",
+    "png_path": "falgu_ml_outputs\\50_cnn_lstm_scatter_actual_vs_pred.png",
+    "html_path": "falgu_ml_outputs\\50_cnn_lstm_scatter_actual_vs_pred.html"
+  },
+  {
+    "id": "51_cnn_lstm_performance_metrics",
+    "title": "CNN-LSTM Hybrid: Benchmark Performance Metrics",
+    "category": "Hybrid Models",
+    "description": "Partition-wise summary metrics (RMSE, MAE, R²) for the hybrid CNN-LSTM architecture.",
+    "png_file": "51_cnn_lstm_performance_metrics.png",
+    "html_file": "51_cnn_lstm_performance_metrics.html",
+    "png_path": "falgu_ml_outputs\\51_cnn_lstm_performance_metrics.png",
+    "html_path": "falgu_ml_outputs\\51_cnn_lstm_performance_metrics.html"
+  },
+  {
+    "id": "52_cnn_lstm_multiday_metrics",
+    "title": "CNN-LSTM Hybrid: Multi-Day Metric Degradation",
+    "category": "Multi-Horizon Forecasting",
+    "description": "Forecasting performance decline as a function of lead time across 1-day, 3-day, 5-day, and 7-day horizons.",
+    "png_file": "52_cnn_lstm_multiday_metrics.png",
+    "html_file": "52_cnn_lstm_multiday_metrics.html",
+    "png_path": "falgu_ml_outputs\\52_cnn_lstm_multiday_metrics.png",
+    "html_path": "falgu_ml_outputs\\52_cnn_lstm_multiday_metrics.html"
+  },
+  {
+    "id": "53_cnn_lstm_multiday_timeseries",
+    "title": "CNN-LSTM Hybrid: Multi-Day Forecast Timeseries",
+    "category": "Multi-Horizon Forecasting",
+    "description": "Multi-horizon forecast trajectories generated by hybrid CNN-LSTM across varying lead days.",
+    "png_file": "53_cnn_lstm_multiday_timeseries.png",
+    "html_file": "53_cnn_lstm_multiday_timeseries.html",
+    "png_path": "falgu_ml_outputs\\53_cnn_lstm_multiday_timeseries.png",
+    "html_path": "falgu_ml_outputs\\53_cnn_lstm_multiday_timeseries.html"
+  },
+  {
+    "id": "54_cnn_lstm_multiday_scatter",
+    "title": "CNN-LSTM Hybrid: Multi-Day Forecast Scatter",
+    "category": "Multi-Horizon Forecasting",
+    "description": "Correlation scatter plots verifying prediction fidelity across 1d, 3d, 5d, and 7d lead times.",
+    "png_file": "54_cnn_lstm_multiday_scatter.png",
+    "html_file": "54_cnn_lstm_multiday_scatter.html",
+    "png_path": "falgu_ml_outputs\\54_cnn_lstm_multiday_scatter.png",
+    "html_path": "falgu_ml_outputs\\54_cnn_lstm_multiday_scatter.html"
+  },
+  {
+    "id": "55_cnn_lstm_multiday_errors",
+    "title": "CNN-LSTM Hybrid: Multi-Day Error Distributions",
+    "category": "Multi-Horizon Forecasting",
+    "description": "Boxplots and distributions of forecast errors as lead time increases from 1 to 7 days.",
+    "png_file": "55_cnn_lstm_multiday_errors.png",
+    "html_file": "55_cnn_lstm_multiday_errors.html",
+    "png_path": "falgu_ml_outputs\\55_cnn_lstm_multiday_errors.png",
+    "html_path": "falgu_ml_outputs\\55_cnn_lstm_multiday_errors.html"
+  },
+  {
+    "id": "56_tcn_lstm_training_history",
+    "title": "TCN-LSTM Hybrid: Training & Validation History",
+    "category": "Hybrid Models",
+    "description": "Loss convergence monitoring over epochs for Temporal Convolutional Network combined with LSTM.",
+    "png_file": "56_tcn_lstm_training_history.png",
+    "html_file": "56_tcn_lstm_training_history.html",
+    "png_path": "falgu_ml_outputs\\56_tcn_lstm_training_history.png",
+    "html_path": "falgu_ml_outputs\\56_tcn_lstm_training_history.html"
+  },
+  {
+    "id": "57_tcn_lstm_predictions_vs_actual",
+    "title": "TCN-LSTM Hybrid: Predictions vs Actual Hydrograph",
+    "category": "Hybrid Models",
+    "description": "Dilated causal convolutional feature learning combined with recurrent cell predictions.",
+    "png_file": "57_tcn_lstm_predictions_vs_actual.png",
+    "html_file": "57_tcn_lstm_predictions_vs_actual.html",
+    "png_path": "falgu_ml_outputs\\57_tcn_lstm_predictions_vs_actual.png",
+    "html_path": "falgu_ml_outputs\\57_tcn_lstm_predictions_vs_actual.html"
+  },
+  {
+    "id": "58_tcn_lstm_predictions_timeseries",
+    "title": "TCN-LSTM Hybrid: Split-Wise Predictions Timeseries",
+    "category": "Hybrid Models",
+    "description": "Continuous simulation hydrographs across Train, Validation, and Test sets.",
+    "png_file": "58_tcn_lstm_predictions_timeseries.png",
+    "html_file": "58_tcn_lstm_predictions_timeseries.html",
+    "png_path": "falgu_ml_outputs\\58_tcn_lstm_predictions_timeseries.png",
+    "html_path": "falgu_ml_outputs\\58_tcn_lstm_predictions_timeseries.html"
+  },
+  {
+    "id": "59_tcn_lstm_scatter_actual_vs_pred",
+    "title": "TCN-LSTM Hybrid: Scatter Actual vs Predicted",
+    "category": "Hybrid Models",
+    "description": "Parity regression scatter plots showing state-of-the-art alignment with observed measurements.",
+    "png_file": "59_tcn_lstm_scatter_actual_vs_pred.png",
+    "html_file": "59_tcn_lstm_scatter_actual_vs_pred.html",
+    "png_path": "falgu_ml_outputs\\59_tcn_lstm_scatter_actual_vs_pred.png",
+    "html_path": "falgu_ml_outputs\\59_tcn_lstm_scatter_actual_vs_pred.html"
+  },
+  {
+    "id": "60_tcn_lstm_performance_metrics",
+    "title": "TCN-LSTM Hybrid: Benchmark Performance Metrics",
+    "category": "Hybrid Models",
+    "description": "Statistical accuracy metrics across Train, Validation, and Test partitions.",
+    "png_file": "60_tcn_lstm_performance_metrics.png",
+    "html_file": "60_tcn_lstm_performance_metrics.html",
+    "png_path": "falgu_ml_outputs\\60_tcn_lstm_performance_metrics.png",
+    "html_path": "falgu_ml_outputs\\60_tcn_lstm_performance_metrics.html"
+  },
+  {
+    "id": "61_tcn_lstm_multiday_metrics",
+    "title": "TCN-LSTM Hybrid: Multi-Day Metric Degradation",
+    "category": "Multi-Horizon Forecasting",
+    "description": "Forecasting skill decay curve across multi-day horizons for the TCN-LSTM model.",
+    "png_file": "61_tcn_lstm_multiday_metrics.png",
+    "html_file": "61_tcn_lstm_multiday_metrics.html",
+    "png_path": "falgu_ml_outputs\\61_tcn_lstm_multiday_metrics.png",
+    "html_path": "falgu_ml_outputs\\61_tcn_lstm_multiday_metrics.html"
+  },
+  {
+    "id": "62_tcn_lstm_multiday_timeseries",
+    "title": "TCN-LSTM Hybrid: Multi-Day Forecast Timeseries",
+    "category": "Multi-Horizon Forecasting",
+    "description": "Multi-lead forecast trajectories across 1-day, 3-day, 5-day, and 7-day lookahead windows.",
+    "png_file": "62_tcn_lstm_multiday_timeseries.png",
+    "html_file": "62_tcn_lstm_multiday_timeseries.html",
+    "png_path": "falgu_ml_outputs\\62_tcn_lstm_multiday_timeseries.png",
+    "html_path": "falgu_ml_outputs\\62_tcn_lstm_multiday_timeseries.html"
+  },
+  {
+    "id": "63_tcn_lstm_multiday_scatter",
+    "title": "TCN-LSTM Hybrid: Multi-Day Forecast Scatter",
+    "category": "Multi-Horizon Forecasting",
+    "description": "Parity scatter plots across forecast lead times with regression trendlines.",
+    "png_file": "63_tcn_lstm_multiday_scatter.png",
+    "html_file": "63_tcn_lstm_multiday_scatter.html",
+    "png_path": "falgu_ml_outputs\\63_tcn_lstm_multiday_scatter.png",
+    "html_path": "falgu_ml_outputs\\63_tcn_lstm_multiday_scatter.html"
+  },
+  {
+    "id": "64_wavelet_ushape_standalone",
+    "title": "Wavelet Decomposition: Multi-Resolution U-Shape Curve",
+    "category": "Wavelet Scalograms Comparison",
+    "description": "Characteristic U-shaped performance curve revealing model predictive skill across discrete wavelet frequency bands.",
+    "png_file": "64_wavelet_ushape_standalone.png",
+    "html_file": "64_wavelet_ushape_standalone.html",
+    "png_path": "falgu_ml_outputs\\64_wavelet_ushape_standalone.png",
+    "html_path": "falgu_ml_outputs\\64_wavelet_ushape_standalone.html"
+  },
+  {
+    "id": "65_wavelet_heatmap_standalone",
+    "title": "Wavelet Decomposition: Sub-Band R² Heatmap",
+    "category": "Wavelet Scalograms Comparison",
+    "description": "Matrix heatmap of R² scores across deep learning models and decomposed wavelet frequency scales.",
+    "png_file": "65_wavelet_heatmap_standalone.png",
+    "html_file": "65_wavelet_heatmap_standalone.html",
+    "png_path": "falgu_ml_outputs\\65_wavelet_heatmap_standalone.png",
+    "html_path": "falgu_ml_outputs\\65_wavelet_heatmap_standalone.html"
+  },
+  {
+    "id": "66_gru_30d_training_history",
+    "title": "GRU (30-Day Sequence): Training History",
+    "category": "30-Day Sequence Modeling",
+    "description": "Convergence history for Gated Recurrent Unit trained on extended 30-day temporal context windows.",
+    "png_file": "66_gru_30d_training_history.png",
+    "html_file": "66_gru_30d_training_history.html",
+    "png_path": "falgu_ml_outputs\\66_gru_30d_training_history.png",
+    "html_path": "falgu_ml_outputs\\66_gru_30d_training_history.html"
+  },
+  {
+    "id": "67_lstm_30d_training_history",
+    "title": "LSTM (30-Day Sequence): Training History",
+    "category": "30-Day Sequence Modeling",
+    "description": "Training and validation loss curves for LSTM with 30-day antecedent temporal lookback.",
+    "png_file": "67_lstm_30d_training_history.png",
+    "html_file": "67_lstm_30d_training_history.html",
+    "png_path": "falgu_ml_outputs\\67_lstm_30d_training_history.png",
+    "html_path": "falgu_ml_outputs\\67_lstm_30d_training_history.html"
+  },
+  {
+    "id": "68_bilstm_30d_training_history",
+    "title": "BiLSTM (30-Day Sequence): Training History",
+    "category": "30-Day Sequence Modeling",
+    "description": "Loss progression over epochs for Bidirectional LSTM trained on 30-day sequence windows.",
+    "png_file": "68_bilstm_30d_training_history.png",
+    "html_file": "68_bilstm_30d_training_history.html",
+    "png_path": "falgu_ml_outputs\\68_bilstm_30d_training_history.png",
+    "html_path": "falgu_ml_outputs\\68_bilstm_30d_training_history.html"
+  },
+  {
+    "id": "69_cnn_lstm_30d_training_history",
+    "title": "CNN-LSTM (30-Day Sequence): Training History",
+    "category": "30-Day Sequence Modeling",
+    "description": "Loss convergence for hybrid CNN-LSTM architecture utilizing 30-day historical sequence memory.",
+    "png_file": "69_cnn_lstm_30d_training_history.png",
+    "html_file": "69_cnn_lstm_30d_training_history.html",
+    "png_path": "falgu_ml_outputs\\69_cnn_lstm_30d_training_history.png",
+    "html_path": "falgu_ml_outputs\\69_cnn_lstm_30d_training_history.html"
+  },
+  {
+    "id": "70_tcn_lstm_30d_training_history",
+    "title": "TCN-LSTM (30-Day Sequence): Training History",
+    "category": "30-Day Sequence Modeling",
+    "description": "Training loss trajectory for TCN-LSTM architecture configured with 30-day sequence lookback.",
+    "png_file": "70_tcn_lstm_30d_training_history.png",
+    "html_file": "70_tcn_lstm_30d_training_history.html",
+    "png_path": "falgu_ml_outputs\\70_tcn_lstm_30d_training_history.png",
+    "html_path": "falgu_ml_outputs\\70_tcn_lstm_30d_training_history.html"
+  },
+  {
+    "id": "71_wavelet_ushape_definitive",
+    "title": "Definitive Multi-Scale Wavelet U-Shape Comparison",
+    "category": "Wavelet Scalograms Comparison",
+    "description": "Cross-architecture multi-scale spectral validation illustrating high-frequency detail vs low-frequency trend capture.",
+    "png_file": "71_wavelet_ushape_definitive.png",
+    "html_file": "71_wavelet_ushape_definitive.html",
+    "png_path": "falgu_ml_outputs\\71_wavelet_ushape_definitive.png",
+    "html_path": "falgu_ml_outputs\\71_wavelet_ushape_definitive.html"
+  },
+  {
+    "id": "72_wavelet_heatmap_definitive",
+    "title": "Definitive Wavelet Sub-Band R² Heatmap",
+    "category": "Wavelet Scalograms Comparison",
+    "description": "Comprehensive matrix comparing frequency-band reconstruction skill across all evaluated deep neural architectures.",
+    "png_file": "72_wavelet_heatmap_definitive.png",
+    "html_file": "72_wavelet_heatmap_definitive.html",
+    "png_path": "falgu_ml_outputs\\72_wavelet_heatmap_definitive.png",
+    "html_path": "falgu_ml_outputs\\72_wavelet_heatmap_definitive.html"
+  },
+  {
+    "id": "73_cwt_actual_scalogram",
+    "title": "CWT Scalogram: Observed Root-Zone Soil Moisture",
+    "category": "Wavelet Scalograms Comparison",
+    "description": "Continuous Wavelet Transform time-frequency scalogram of observed soil moisture showing periodicities and seasonality.",
+    "png_file": "73_cwt_actual_scalogram.png",
+    "html_file": "73_cwt_actual_scalogram.html",
+    "png_path": "falgu_ml_outputs\\73_cwt_actual_scalogram.png",
+    "html_path": "falgu_ml_outputs\\73_cwt_actual_scalogram.html"
+  },
+  {
+    "id": "74_cwt_all_models_subplots",
+    "title": "CWT Scalograms: Model Predictions Comparison",
+    "category": "Wavelet Scalograms Comparison",
+    "description": "Multi-panel time-frequency scalograms comparing observed soil moisture against 7 deep learning predictions.",
+    "png_file": "74_cwt_all_models_subplots.png",
+    "html_file": "74_cwt_all_models_subplots.html",
+    "png_path": "falgu_ml_outputs\\74_cwt_all_models_subplots.png",
+    "html_path": "falgu_ml_outputs\\74_cwt_all_models_subplots.html"
+  },
+  {
+    "id": "75_cwt_all_residuals_subplots",
+    "title": "CWT Scalograms: Model Residuals Comparison",
+    "category": "Wavelet Scalograms Comparison",
+    "description": "Continuous Wavelet Transform scalograms of model residual errors exposing high-frequency and seasonal prediction biases.",
+    "png_file": "75_cwt_all_residuals_subplots.png",
+    "html_file": "75_cwt_all_residuals_subplots.html",
+    "png_path": "falgu_ml_outputs\\75_cwt_all_residuals_subplots.png",
+    "html_path": "falgu_ml_outputs\\75_cwt_all_residuals_subplots.html"
+  },
+  {
+    "id": "76_wavelet_bands_reconstruction",
+    "title": "Wavelet Discrete Sub-Band Reconstruction",
+    "category": "Wavelet Scalograms Comparison",
+    "description": "Multi-resolution signal decomposition separating hydrological baseflow trend from high-frequency storm runoff transients.",
+    "png_file": "76_wavelet_bands_reconstruction.png",
+    "html_file": "76_wavelet_bands_reconstruction.html",
+    "png_path": "falgu_ml_outputs\\76_wavelet_bands_reconstruction.png",
+    "html_path": "falgu_ml_outputs\\76_wavelet_bands_reconstruction.html"
+  },
+  {
+    "id": "77_best_model_timeseries",
+    "title": "Champion Model: High-Resolution Test Timeseries",
+    "category": "Model Evaluation & Diagnostics",
+    "description": "Continuous hydrograph comparison of the overall best-performing deep learning model against observed field data.",
+    "png_file": "77_best_model_timeseries.png",
+    "html_file": "77_best_model_timeseries.html",
+    "png_path": "falgu_ml_outputs\\77_best_model_timeseries.png",
+    "html_path": "falgu_ml_outputs\\77_best_model_timeseries.html"
+  },
+  {
+    "id": "78_best_model_scatter",
+    "title": "Champion Model: Parity Scatter Plot & R²",
+    "category": "Model Evaluation & Diagnostics",
+    "description": "High-density parity scatter validation for the champion model with 1:1 reference line and confidence intervals.",
+    "png_file": "78_best_model_scatter.png",
+    "html_file": "78_best_model_scatter.html",
+    "png_path": "falgu_ml_outputs\\78_best_model_scatter.png",
+    "html_path": "falgu_ml_outputs\\78_best_model_scatter.html"
+  },
+  {
+    "id": "79_best_model_residuals",
+    "title": "Champion Model: Residual & Error Diagnostics",
+    "category": "Model Evaluation & Diagnostics",
+    "description": "Histogram and Q-Q probability plot of prediction residuals confirming near-Gaussian unbiased error distribution.",
+    "png_file": "79_best_model_residuals.png",
+    "html_file": "79_best_model_residuals.html",
+    "png_path": "falgu_ml_outputs\\79_best_model_residuals.png",
+    "html_path": "falgu_ml_outputs\\79_best_model_residuals.html"
+  }
+]

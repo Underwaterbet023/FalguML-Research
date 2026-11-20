@@ -1,0 +1,6 @@
+Group,Num_Features,Features
+M_1,3,"SM_lag_1, SM_lag_7, Relative_Humidity (%)_lag_1"
+M_2,5,"SM_lag_1, SM_lag_7, Relative_Humidity (%)_lag_1, Rainfall_accum_14, PET_accum_14"
+M_3,7,"SM_lag_1, SM_lag_7, Relative_Humidity (%)_lag_1, Rainfall_accum_14, PET_accum_14, groundwater_storage_mm, Surface_Runoff_mm"
+M_4,9,"SM_lag_1, SM_lag_7, Relative_Humidity (%)_lag_1, Rainfall_accum_14, PET_accum_14, groundwater_storage_mm, Surface_Runoff_mm, Subsurface_Runoff_mm, SM_deficit_ratio_lag1"
+M_5,11,"SM_lag_1, SM_lag_7, Relative_Humidity (%)_lag_1, Rainfall_accum_14, PET_accum_14, groundwater_storage_mm, Surface_Runoff_mm, Subsurface_Runoff_mm, SM_deficit_ratio_lag1, Air_Temperature_C_lag_1, PET_mm"
